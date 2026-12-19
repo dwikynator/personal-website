@@ -58,7 +58,7 @@
 
 ### Home (`/`) Section Structure
 1. **Hero (2-Column):**
-   - **Left:** `● open_to_roles: true`, `Dwiky Erlangga`, `Senior Data & Backend Engineer`, generic-domain 2-sentence bio, CTA row (`Explore Stack ↓`, `Download Resume PDF ↓`), and direct Email/GitHub/LinkedIn links.
+   - **Left:** `● open_to_roles: true`, `Dwiky Erlangga`, `Senior Data & Backend Engineer`, generic-domain 2-sentence bio, CTA row (`Inspect Stack ↓`, `Download Resume PDF ↓`), and direct Email/GitHub/LinkedIn links.
    - **Right:** Real indented **`profile_spec.yaml`** card with **`Data Engineer | Backend Engineer`** toggle (synced to Core Stack below).
 2. **`TOOLS & ARCHITECTURE` / Core Stack:**
    - 5 neutral columns (`01` to `05`) topped with `4px` OKLCH semantic bars (`layer/1..5`).
@@ -99,7 +99,7 @@
 | `status/ok-tint` | `#ECFDF5` | `#0D2B24` | Metric badge & availability pill tint |
 | `layer/1` (Sky) | `#0369A1` | `#38BDF8` | Ingest, Streaming & APIs |
 | `layer/2` (Indigo) | `#4338CA` | `#A5B4FC` | Storage, Databases & Lakehouse |
-| `layer/3` (Amber) | `#B45309` | `#FBBF24` | Languages, Search & Compute |
+| `layer/3` (Amber) | `#9A4607` | `#FBBF24` | Languages, Search & Compute |
 | `layer/4` (Emerald) | `#047857` | `#34D399` | Orchestration, dbt & FinOps |
 | `layer/5` (Rose) | `#BE123C` | `#FB7185` | Infra, Cloud & Delivery |
 
@@ -146,7 +146,7 @@
 | 6 | `TimelineAccordionCard` | `<details><summary>` | `manidev.eu`-inspired vertical timeline rail (hollow rings) + stacked card (`CATEGORY` -> Company -> Accent Role; right-aligned Dates + Location; hairline body divider + `▸` bullets + stack chips when expanded). Shared by **Experience** (Home) and **Education** (`/about`). |
 | 7 | `CaseStudyCard` | `<article>` | Color-coded flow strip + verified emerald metric pills + `Read full case study →` CTA to `/work/[slug]`. |
 | 8 | `TelemetryFooter` | `<footer>` | Compact floating rounded card under `END_OF_PIPELINE` divider (`● PIPELINE: HEALTHY`, `BUILD: Astro v1.0 · 2026-12-19`, `ACTIVE_THEME: Light (data-stack)` / `Dark (grafana-dark)`, direct links + `↑`). |
-| 9 | `AboutProfileCard` | `<section>` | Explicit `[CLIENT PHOTO]` (`168x168`) slot on `/about`, sanitized contact bar, prominent `Download Resume PDF ↓` button. |
+| 9 | `AboutProfileCard` | `<section>` | Clean `DE` monogram avatar (`168x168` / `120x120`, with `photoSrc` seam ready for a future headshot) on `/about`, sanitized contact bar, prominent `Download Resume PDF ↓` button. |
 
 ---
 
@@ -185,5 +185,5 @@ All pages in [Personal Website (v1)](https://www.figma.com/design/GxhqT8THQsDdXE
 - `R-02 PASS`: Zero em dashes anywhere in `DESIGN.md` or UI copy.
 - `R-03 / R-32 / R-39 PASS`: Mobile `390px` compact 2-row nav (`>= 44px` tap targets), inline-under-stage Mobile Core Stack tool drawer, slim ~96px mobile footer, keyboard-operable controls, visible focus rings across both themes.
 - `R-07 / R-29 / R-37 PASS`: Dotted engineering canvas and 5 OKLCH-balanced semantic layer colors strictly budgeted to 60-30-10 with written rationale.
-- `R-17 / R-18 / R-23 / R-36 / R-38 PASS`: 100% verified metrics and dates synced across docs, generic domain copy above the fold, GPA omitted, explicit `[CLIENT PHOTO]` slot on `/about`.
+- `R-17 / R-18 / R-23 / R-36 / R-38 PASS`: 100% verified metrics and dates synced across docs, generic domain copy above the fold, GPA omitted, clean `DE` monogram avatar on `/about` (with `photoSrc` seam ready for a future headshot).
 - `R-25 / R-34 PASS`: All color pairings across `data-stack`, `grafana-dark`, and `layer/1..5` verified against WCAG 2.2 AA.

@@ -54,14 +54,10 @@ const compactLocation = location.split(",")[0];
     )}
   </div>
 
-  <details
-    name={groupName}
-    open={defaultOpen}
-    class="group min-w-0 flex-1 rounded-card border border-hairline bg-surface transition-colors hover:border-interactive"
-  >
-    <summary class="timeline-summary block min-h-[44px] list-none rounded-[9px] px-[14px] py-[14px] transition-colors hover:bg-alt/40 group-open:rounded-b-none sm:px-6 sm:py-[18px]">
-      <span class="flex items-start justify-between gap-3 sm:gap-4">
-        <span class="flex min-w-0 flex-col gap-1">
+  <div class="min-w-0 flex-1 rounded-card border border-hairline bg-surface transition-colors hover:border-interactive">
+    <div class="px-[14px] pt-[14px] pb-3 sm:px-6 sm:pt-[18px] sm:pb-[14px]">
+      <div class="flex items-start justify-between gap-3 sm:gap-4">
+        <div class="flex min-w-0 flex-col gap-1">
           <span class="block font-mono text-[12px] uppercase leading-[1.4] tracking-[0.12em] text-accent">
             {category}
           </span>
@@ -74,40 +70,55 @@ const compactLocation = location.split(",")[0];
           <span class="block font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted sm:hidden">
             {dates} &middot; {compactLocation}
           </span>
-        </span>
+        </div>
 
-        <span class="flex shrink-0 items-start gap-3">
-          <span class="hidden sm:flex sm:flex-col sm:items-end sm:gap-1 sm:text-right">
-            <span class="block whitespace-nowrap font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
-              {dates}
-            </span>
-            <span class="inline-flex items-center gap-[5px] whitespace-nowrap font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
-              <svg
-                width="10"
-                height="12"
-                viewBox="0 0 10 12"
-                fill="none"
-                aria-hidden="true"
-                class="shrink-0"
-              >
-                <path
-                  d="M5 11C5 11 9 7.25 9 4.5C9 2.29086 7.20914 0.5 5 0.5C2.79086 0.5 1 2.29086 1 4.5C1 7.25 5 11 5 11Z"
-                  stroke="currentColor"
-                  stroke-width="1.2"
-                />
-                <circle cx="5" cy="4.5" r="1.4" stroke="currentColor" stroke-width="1.2" />
-              </svg>
-              <span>{location}</span>
-            </span>
+        <div class="hidden shrink-0 sm:flex sm:flex-col sm:items-end sm:gap-1 sm:text-right">
+          <span class="block whitespace-nowrap font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
+            {dates}
           </span>
+          <span class="inline-flex items-center gap-[5px] whitespace-nowrap font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
+            <svg
+              width="10"
+              height="12"
+              viewBox="0 0 10 12"
+              fill="none"
+              aria-hidden="true"
+              class="shrink-0"
+            >
+              <path
+                d="M5 11C5 11 9 7.25 9 4.5C9 2.29086 7.20914 0.5 5 0.5C2.79086 0.5 1 2.29086 1 4.5C1 7.25 5 11 5 11Z"
+                stroke="currentColor"
+                stroke-width="1.2"
+              />
+              <circle cx="5" cy="4.5" r="1.4" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <span>{location}</span>
+          </span>
+        </div>
+      </div>
+    </div>
 
+    <details
+      name={groupName}
+      open={defaultOpen}
+      class="group border-t border-hairline"
+    >
+      <summary class="group/summary timeline-summary flex min-h-[44px] list-none items-center justify-between gap-2 rounded-b-[9px] bg-alt/50 px-[14px] py-2 transition-colors hover:bg-alt group-open:rounded-b-none sm:min-h-[40px] sm:px-6">
+        <span class="font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-secondary">
+          <span class="group-open:hidden">Show details</span>
+          <span class="hidden group-open:inline">Hide details</span>
+          <span class="sr-only"> for {title}, {subtitle}</span>
+        </span>
+        <span
+          aria-hidden="true"
+          class="inline-flex size-6 shrink-0 items-center justify-center rounded-chip border border-interactive bg-surface text-ink-primary transition-colors group-hover/summary:border-accent"
+        >
           <svg
-            width="16"
-            height="16"
+            width="14"
+            height="14"
             viewBox="0 0 16 16"
             fill="none"
-            aria-hidden="true"
-            class="mt-[3px] shrink-0 text-ink-muted transition-transform duration-150 group-open:rotate-180"
+            class="transition-transform duration-150 group-open:rotate-180"
           >
             <path
               d="M4 6L8 10L12 6"
@@ -118,37 +129,37 @@ const compactLocation = location.split(",")[0];
             />
           </svg>
         </span>
-      </span>
-    </summary>
+      </summary>
 
-    <div class="flex flex-col gap-[10px] rounded-b-card border-t border-hairline px-[14px] py-[14px] sm:gap-3 sm:px-6 sm:py-[18px]">
-      <p class="font-sans text-[14px] leading-[1.5] text-ink-primary">
-        {summary}
-      </p>
+      <div class="flex flex-col gap-[10px] rounded-b-[9px] border-t border-hairline px-[14px] py-[14px] sm:gap-3 sm:px-6 sm:py-[18px]">
+        <p class="font-sans text-[14px] leading-[1.5] text-ink-primary">
+          {summary}
+        </p>
 
-      {highlights.length > 0 && (
-        <ul class="flex flex-col gap-[6px]">
-          {highlights.map((item) => (
-            <li class="flex items-start gap-2 font-sans text-[14px] leading-[1.5] text-ink-secondary">
-              <span aria-hidden="true" class="shrink-0 text-ink-muted">&#x25b8;</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+        {highlights.length > 0 && (
+          <ul class="flex flex-col gap-[6px]">
+            {highlights.map((item) => (
+              <li class="flex items-start gap-2 font-sans text-[14px] leading-[1.5] text-ink-secondary">
+                <span aria-hidden="true" class="shrink-0 text-ink-muted">&#x25b8;</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
-      {tags && tags.length > 0 && (
-        <ul
-          class="flex flex-wrap gap-[6px] pt-1"
-          aria-label="Technologies used"
-        >
-          {tags.map((tag) => (
-            <li class="rounded-chip border border-hairline bg-alt px-[7px] py-[3px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted sm:px-2">
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  </details>
+        {tags && tags.length > 0 && (
+          <ul
+            class="flex flex-wrap gap-[6px] pt-1"
+            aria-label="Technologies used"
+          >
+            {tags.map((tag) => (
+              <li class="rounded-chip border border-hairline bg-alt px-[7px] py-[3px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted sm:px-2">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </details>
+  </div>
 </li>

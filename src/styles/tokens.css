@@ -25,7 +25,7 @@
   /* 5 OKLCH-Balanced Semantic Pipeline Layer Colors */
   --layer-1: #0369a1; /* Ingest, Streaming & APIs */
   --layer-2: #4338ca; /* Storage, Databases & Lakehouse */
-  --layer-3: #b45309; /* Languages, Search & Compute */
+  --layer-3: #9a4607; /* Languages, Search & Compute */
   --layer-4: #047857; /* Orchestration, dbt & FinOps */
   --layer-5: #be123c; /* Infra, Cloud & Delivery */
 

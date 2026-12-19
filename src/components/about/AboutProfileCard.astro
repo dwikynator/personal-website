@@ -12,7 +12,7 @@ const { bio, location, photoSrc } = Astro.props;
 
 <div class="flex flex-col gap-3 rounded-card border border-hairline bg-surface p-[18px] sm:gap-5 sm:p-7">
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-7">
-    <div class="flex size-[120px] shrink-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-card border border-interactive bg-alt px-2 text-center sm:size-[168px] sm:gap-[6px]">
+    <div class="flex size-[120px] shrink-0 items-center justify-center overflow-hidden rounded-card border border-interactive bg-alt sm:size-[168px]">
       {photoSrc ? (
         <img
           src={photoSrc}
@@ -22,20 +22,12 @@ const { bio, location, photoSrc } = Astro.props;
           class="size-full object-cover"
         />
       ) : (
-        <>
-          <span
-            aria-hidden="true"
-            class="font-sans text-[22px] font-bold leading-[1.15] tracking-[-0.025em] text-accent sm:text-[30px]"
-          >
-            DE
-          </span>
-          <span class="font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
-            [CLIENT PHOTO]
-          </span>
-          <span class="hidden font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted sm:inline">
-            168x168 slot
-          </span>
-        </>
+        <span
+          aria-hidden="true"
+          class="font-sans text-[36px] font-bold leading-none tracking-[-0.03em] text-accent sm:text-[48px]"
+        >
+          DE
+        </span>
       )}
     </div>
 

@@ -200,7 +200,7 @@ const eyebrowLabel = `${study.caseNumber.replace("CASE", "CASE STUDY")} | ${stud
 
     <nav
       aria-label="Case study navigation"
-      class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between"
+      class="flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
     >
       <a
         href="/#work"
@@ -210,16 +210,8 @@ const eyebrowLabel = `${study.caseNumber.replace("CASE", "CASE STUDY")} | ${stud
         <span>All Case Studies</span>
       </a>
 
-      {nextStudy ? (
-        <a
-          href={`/work/${nextStudy.slug}`}
-          class="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-control bg-accent px-[18px] py-[11px] text-center font-sans text-[14px] font-medium leading-[1.5] text-on-accent transition-opacity hover:opacity-90 active:opacity-80 sm:w-auto"
-        >
-          <span>Next: {nextStudy.shortTitle}</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-      ) : (
-        prevStudy && (
+      <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-3">
+        {prevStudy && (
           <a
             href={`/work/${prevStudy.slug}`}
             class="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-control border border-interactive bg-surface px-[18px] py-[11px] text-center font-sans text-[14px] font-medium leading-[1.5] text-ink-primary transition-colors hover:bg-alt sm:w-auto"
@@ -227,8 +219,17 @@ const eyebrowLabel = `${study.caseNumber.replace("CASE", "CASE STUDY")} | ${stud
             <span aria-hidden="true">&larr;</span>
             <span>Previous: {prevStudy.shortTitle}</span>
           </a>
-        )
-      )}
+        )}
+        {nextStudy && (
+          <a
+            href={`/work/${nextStudy.slug}`}
+            class="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-control bg-accent px-[18px] py-[11px] text-center font-sans text-[14px] font-medium leading-[1.5] text-on-accent transition-opacity hover:opacity-90 active:opacity-80 sm:w-auto"
+          >
+            <span>Next: {nextStudy.shortTitle}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        )}
+      </div>
     </nav>
   </article>
 </BaseLayout>

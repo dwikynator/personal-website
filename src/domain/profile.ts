@@ -31,7 +31,7 @@ export const PROFILE_HERO: ProfileHero = {
   summary:
     "6.5+ years building production Go microservices (4,100 peak RPS) and multi-cloud data platforms (~40-80 TB warehouse) across Southeast Asian edutech (45M+ users) and e-commerce.",
   primaryCta: {
-    label: "Explore Stack",
+    label: "Inspect Stack",
     href: "#stack",
   },
   secondaryCta: {
@@ -76,7 +76,7 @@ export const PROFILE_SPECS: ReadonlyArray<ProfileSpec> = [
     experience: "6.5+ years (5y Backend + ~2y Data)",
     domains: ["edutech", "e-commerce"],
     scale: [
-      { key: "platform", value: "450+ microservices across ID, VN, and TH" },
+      { key: "platform", value: "450+ services (ID, VN, TH)" },
       { key: "throughput", value: "4,100 peak RPS (41:1 read-to-write ratio)" },
       {
         key: "services",

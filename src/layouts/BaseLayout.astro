@@ -1,4 +1,7 @@
 ---
+import ibmPlexMono400Url from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
+import ibmPlexMono500Url from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url";
+import plusJakartaLatinUrl from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import TelemetryFooter from "../components/layout/TelemetryFooter.astro";
 import "../styles/global.css";
@@ -23,6 +26,12 @@ const canonicalUrl = new URL(
   Astro.url.pathname,
   Astro.site ?? "https://dwiky.dev",
 ).toString();
+const ogImageUrl = new URL(
+  "/og-image.png",
+  Astro.site ?? "https://dwiky.dev",
+).toString();
+const ogImageAlt =
+  "Dwiky Erlangga, Senior Data and Backend Engineer portfolio at dwiky.dev";
 
 const containerWidths: Record<NonNullable<Props["maxWidth"]>, string> = {
   wide: "max-w-[1152px] sm:max-w-[1168px] lg:max-w-[1184px]",
@@ -43,15 +52,42 @@ const containerWidths: Record<NonNullable<Props["maxWidth"]>, string> = {
     {noIndex && <meta name="robots" content="noindex" />}
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={plusJakartaLatinUrl}
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={ibmPlexMono400Url}
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={ibmPlexMono500Url}
+      crossorigin
+    />
     {!noIndex && <link rel="canonical" href={canonicalUrl} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="dwiky.dev" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noIndex && <meta property="og:url" content={canonicalUrl} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{title}</title>
     <script is:inline>try{const s=localStorage.getItem("dwiky-theme");document.documentElement.dataset.theme=s=="data-stack"||s=="grafana-dark"?s:matchMedia("(prefers-color-scheme:dark)").matches?"grafana-dark":"data-stack"}catch{}</script>
   </head>
