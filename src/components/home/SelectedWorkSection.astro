@@ -1,0 +1,32 @@
+---
+import { CASE_STUDIES } from "../../domain/case-studies";
+import SectionHeader from "../layout/SectionHeader.astro";
+import CaseStudyCard from "./CaseStudyCard.astro";
+---
+
+<section
+  id="work"
+  aria-labelledby="work-heading"
+  class="mt-10 flex flex-col gap-[14px] lg:mt-16 lg:gap-[22px]"
+>
+  <SectionHeader
+    eyebrow="PRODUCTION DEEP DIVES"
+    title="Selected Work"
+    titleId="work-heading"
+  >
+    <Fragment slot="subtitle">
+      <span class="hidden lg:inline">
+        Four sanitized production systems showing architecture flows, verified scale metrics, and real trade-offs.
+      </span>
+      <span class="lg:hidden">
+        Four production case studies with architecture flows and real trade-offs.
+      </span>
+    </Fragment>
+  </SectionHeader>
+
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
+    {CASE_STUDIES.map((study) => (
+      <CaseStudyCard study={study} />
+    ))}
+  </div>
+</section>

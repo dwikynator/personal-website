@@ -1,0 +1,101 @@
+import type { ExperienceEntry } from "./types";
+
+export const EXPERIENCE_ENTRIES: ReadonlyArray<ExperienceEntry> = [
+  {
+    id: "ruangguru-data-e6",
+    category: "EDTECH",
+    company: "Ruangguru",
+    role: "Senior Software Engineer, Data Engineering (E6)",
+    dates: "Aug 2023 → Apr 2025",
+    location: "Jakarta, Indonesia",
+    summary:
+      "Real-time CDC streaming, search infrastructure migrations, OLAP benchmarking, and multi-cloud FinOps across 45M+ registered users.",
+    highlights: [
+      "Migrated 80+ Maxwell CDC workers & 30+ streaming pipelines (241 sinks) from GCP to Tencent Cloud with zero downtime (~$2,000/mo egress saved, <1s sync).",
+      "Built a Python reindexing tool for 15TB+ Elasticsearch v6 → v7 migration with conflict guards, plus a Git-vs-live K8s reconciliation tool.",
+      "Built a Python (sqlglot) BigQuery → ClickHouse SQL converter cutting 20M-row queries from 5.8s → 380ms, then documented why managed BigQuery won on TCO.",
+      "Built an automated Flex Slot scheduler (~$1,500/mo saved), daily query cost tracking across 1,153 scheduled batch ETL models & 51 BUs, 40%+ scan reduction, and 35% idle K8s compute savings.",
+    ],
+    stack: [
+      "Maxwell CDC",
+      "Pub/Sub",
+      "Beam",
+      "BigQuery",
+      "ClickHouse",
+      "Elasticsearch v7",
+      "Argo Workflows",
+      "GKE / TKE",
+    ],
+    defaultOpen: true,
+  },
+  {
+    id: "ruangguru-backend-e6",
+    category: "EDTECH",
+    company: "Ruangguru",
+    role: "Senior Software Engineer, Backend (E6)",
+    dates: "Aug 2022 → Aug 2023",
+    location: "Jakarta, Indonesia",
+    summary:
+      "Promoted to Senior Software Engineer (E6) after two consecutive promotions in 2022; coordinated backend delivery across Learning Engagement and Super LMS.",
+    highlights: [
+      "Migrated class scheduling, study groups, and attendance workflows onto a shared graph-based organization service (Go, gRPC, Neo4j, Redis) connected to 22 microservices.",
+      "Built recurring schedule rules and conflict checks in Go and Neo4j to prevent double-booking teachers and classrooms across single and recurring edits.",
+      "Automated student attendance lifecycle tracking when students join or leave study groups across Brain Academy.",
+      "Built class session leaderboards across three services, fixed a duplicate-creation race condition, added Redis caching and consistency fixes to the balance/quota service, and mentored junior and mid-level engineers.",
+    ],
+    stack: ["Go", "gRPC", "Neo4j", "MySQL", "Redis", "Pub/Sub"],
+    defaultOpen: false,
+  },
+  {
+    id: "ruangguru-backend-e4-e5",
+    category: "EDTECH",
+    company: "Ruangguru",
+    role: "Software Engineer, Backend (E4 to E5)",
+    dates: "Sep 2019 → Aug 2022",
+    location: "Jakarta, Indonesia",
+    summary:
+      "Built and owned greenfield gamification, competitive league, and social learning backend services across Indonesia, Vietnam, and Thailand.",
+    highlights: [
+      "Designed and built a greenfield weekly competitive league ranking service (Go, gRPC, MySQL, Redis, Pub/Sub, background workers) launched across Indonesia, Vietnam, and Thailand.",
+      "Owned the virtual pet gamification service end-to-end (41:1 read-to-write ratio, load-tested to 4,100 RPS for national TV campaigns) covering evolutions, leveling, missions, rewards, and cache invalidation.",
+      "Built and owned a social learning and friends hub across Indonesia, Vietnam, and Thailand with activity feeds, paginated contact sync, recommendations, search, and cached school profiles.",
+      "Hardened shared gamification and student report services with Redis rollback safeguards, a quiz-service connection pool leak fix, Protobuf API migrations, and Elasticsearch v7 upgrades.",
+    ],
+    stack: [
+      "Go",
+      "gRPC",
+      "Protobuf",
+      "MySQL",
+      "Redis",
+      "Pub/Sub",
+      "Elasticsearch v7",
+    ],
+    defaultOpen: false,
+  },
+  {
+    id: "hijup-backend",
+    category: "E-COMMERCE",
+    company: "Hijup",
+    role: "Backend Engineer",
+    dates: "Aug 2018 → Sep 2019",
+    location: "Jakarta, Indonesia",
+    summary:
+      "Worked in a flat 12-person product and engineering team building search, payments, and core e-commerce backend services.",
+    highlights: [
+      "Built a product discovery and search service using Go, Elasticsearch, and Kafka.",
+      "Maintained the production payment system and core Node.js, Ruby on Rails, MySQL, and Kubernetes backend services, adding GraphQL edge caching to reduce repeated load.",
+      "Partnered directly with the CTO, PM, and mobile team on iOS push notifications and app releases.",
+    ],
+    stack: [
+      "Go",
+      "Node.js",
+      "Ruby on Rails",
+      "Elasticsearch",
+      "Kafka",
+      "GraphQL",
+      "MySQL",
+      "Kubernetes",
+    ],
+    defaultOpen: false,
+  },
+];

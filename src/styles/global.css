@@ -270,3 +270,15 @@ html[data-theme="grafana-dark"] .theme-label-light {
 html[data-theme="grafana-dark"] .theme-label-dark {
   display: inline;
 }
+
+.timeline-summary::-webkit-details-marker {
+  display: none;
+}
+
+.timeline-summary::marker {
+  content: "";
+}
+
+.timeline-row:has(details[open]) .timeline-node {
+  border-color: var(--accent-primary);
+}

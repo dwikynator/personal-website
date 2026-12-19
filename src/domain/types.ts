@@ -138,8 +138,15 @@ export interface PipelineWalkthrough {
   interactiveDemoId?: string;
 }
 
+export interface CaseStudyFlowNode {
+  step: string;
+  label: string;
+  layer: LayerId;
+}
+
 export interface CaseStudy {
   slug: string;
+  caseNumber: string;
   title: string;
   pillar: string;
   category: string;
@@ -147,6 +154,7 @@ export interface CaseStudy {
   role: string;
   hook: string;
   headlineMetrics: ReadonlyArray<string>;
+  flowNodes: ReadonlyArray<CaseStudyFlowNode>;
   flowLayers: ReadonlyArray<LayerId>;
   coreStack: ReadonlyArray<string>;
   context: string;

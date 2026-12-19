@@ -1,0 +1,75 @@
+---
+import type { CaseStudy } from "../../domain/types";
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+---
+
+<article class="flex h-full flex-col gap-3 rounded-card border border-hairline bg-surface p-4 sm:gap-[14px] sm:p-6">
+  <p class="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.02em] text-ink-muted">
+    {study.caseNumber}
+  </p>
+
+  <h3 class="font-sans text-[18px] font-semibold leading-[1.35] tracking-[-0.01em] text-ink-primary">
+    {study.title}
+  </h3>
+
+  <p class="font-sans text-[14px] leading-[1.5] text-ink-secondary">
+    {study.hook}
+  </p>
+
+  <ol
+    aria-label="Architecture flow"
+    class="flex flex-wrap items-center gap-x-1 gap-y-2 rounded-control border border-hairline bg-alt px-2 py-2 lg:justify-between lg:gap-x-[6px]"
+  >
+    {study.flowNodes.map((node, idx) => (
+      <li
+        class:list={[
+          `stage-l${node.layer}`,
+          "inline-flex items-center gap-1 lg:gap-[6px]",
+        ]}
+      >
+        <span
+          class="inline-flex items-center gap-[5px] whitespace-nowrap rounded-chip border bg-surface px-[5px] py-1 font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-primary lg:px-[6px]"
+          style="border-color: var(--stage-color)"
+        >
+          <span
+            class="size-[6px] shrink-0 rounded-full"
+            style="background-color: var(--stage-color)"
+            aria-hidden="true"
+          />
+          <span>{node.step} {node.label}</span>
+        </span>
+        {idx < study.flowNodes.length - 1 && (
+          <span
+            aria-hidden="true"
+            class="font-mono text-[12px] leading-[1.4] text-ink-muted"
+          >
+            &rarr;
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+
+  <ul aria-label="Verified outcomes" class="flex flex-wrap gap-[6px]">
+    {study.headlineMetrics.map((metric) => (
+      <li class="rounded-chip border border-status-ok bg-status-ok-tint px-2 py-1 font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-status-ok">
+        {metric}
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-auto pt-1">
+    <a
+      href={`/work/${study.slug}`}
+      class="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-control bg-accent px-4 py-[10px] font-sans text-[14px] font-medium leading-[1.5] text-on-accent transition-opacity hover:opacity-90 active:opacity-80 sm:w-auto"
+    >
+      <span>Read full case study<span class="sr-only">: {study.title}</span></span>
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</article>

@@ -1,0 +1,152 @@
+---
+interface Props {
+  category: string;
+  title: string;
+  subtitle: string;
+  dates: string;
+  location: string;
+  summary: string;
+  highlights: ReadonlyArray<string>;
+  tags?: ReadonlyArray<string>;
+  defaultOpen?: boolean;
+  groupName?: string;
+  isLast?: boolean;
+  headingLevel?: "h3" | "h4";
+}
+
+const {
+  category,
+  title,
+  subtitle,
+  dates,
+  location,
+  summary,
+  highlights,
+  tags,
+  defaultOpen = false,
+  groupName,
+  isLast = false,
+  headingLevel = "h3",
+} = Astro.props;
+
+const Heading = headingLevel;
+const compactLocation = location.split(",")[0];
+---
+
+<li
+  class:list={[
+    "timeline-row flex gap-3 sm:gap-5",
+    !isLast && "pb-3 sm:pb-[14px]",
+  ]}
+>
+  <div
+    class="relative flex w-[14px] shrink-0 flex-col items-center sm:w-4"
+    aria-hidden="true"
+  >
+    <span
+      class:list={[
+        "timeline-node relative z-10 mt-[22px] size-[11px] shrink-0 rounded-full border-2 bg-canvas transition-colors sm:mt-[24px]",
+        isLast ? "border-status-ok" : "border-interactive",
+      ]}
+    />
+    {!isLast && (
+      <span class="absolute top-[33px] bottom-[-22px] w-[1.5px] bg-hairline sm:top-[35px] sm:bottom-[-24px]" />
+    )}
+  </div>
+
+  <details
+    name={groupName}
+    open={defaultOpen}
+    class="group min-w-0 flex-1 rounded-card border border-hairline bg-surface transition-colors hover:border-interactive"
+  >
+    <summary class="timeline-summary block min-h-[44px] list-none rounded-[9px] px-[14px] py-[14px] transition-colors hover:bg-alt/40 group-open:rounded-b-none sm:px-6 sm:py-[18px]">
+      <span class="flex items-start justify-between gap-3 sm:gap-4">
+        <span class="flex min-w-0 flex-col gap-1">
+          <span class="block font-mono text-[12px] uppercase leading-[1.4] tracking-[0.12em] text-accent">
+            {category}
+          </span>
+          <Heading class="font-sans text-[16px] font-semibold leading-[1.4] tracking-[-0.005em] text-ink-primary">
+            {title}
+          </Heading>
+          <span class="block font-sans text-[14px] font-medium leading-[1.5] text-accent">
+            {subtitle}
+          </span>
+          <span class="block font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted sm:hidden">
+            {dates} &middot; {compactLocation}
+          </span>
+        </span>
+
+        <span class="flex shrink-0 items-start gap-3">
+          <span class="hidden sm:flex sm:flex-col sm:items-end sm:gap-1 sm:text-right">
+            <span class="block whitespace-nowrap font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
+              {dates}
+            </span>
+            <span class="inline-flex items-center gap-[5px] whitespace-nowrap font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
+              <svg
+                width="10"
+                height="12"
+                viewBox="0 0 10 12"
+                fill="none"
+                aria-hidden="true"
+                class="shrink-0"
+              >
+                <path
+                  d="M5 11C5 11 9 7.25 9 4.5C9 2.29086 7.20914 0.5 5 0.5C2.79086 0.5 1 2.29086 1 4.5C1 7.25 5 11 5 11Z"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                />
+                <circle cx="5" cy="4.5" r="1.4" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+              <span>{location}</span>
+            </span>
+          </span>
+
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+            class="mt-[3px] shrink-0 text-ink-muted transition-transform duration-150 group-open:rotate-180"
+          >
+            <path
+              d="M4 6L8 10L12 6"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </span>
+    </summary>
+
+    <div class="flex flex-col gap-[10px] rounded-b-card border-t border-hairline px-[14px] py-[14px] sm:gap-3 sm:px-6 sm:py-[18px]">
+      <p class="font-sans text-[14px] leading-[1.5] text-ink-primary">
+        {summary}
+      </p>
+
+      <ul class="flex flex-col gap-[6px]">
+        {highlights.map((item) => (
+          <li class="flex items-start gap-2 font-sans text-[14px] leading-[1.5] text-ink-secondary">
+            <span aria-hidden="true" class="shrink-0 text-ink-muted">&#x25b8;</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      {tags && tags.length > 0 && (
+        <ul
+          class="flex flex-wrap gap-[6px] pt-1"
+          aria-label="Technologies used"
+        >
+          {tags.map((tag) => (
+            <li class="rounded-chip border border-hairline bg-alt px-[7px] py-[3px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted sm:px-2">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </details>
+</li>

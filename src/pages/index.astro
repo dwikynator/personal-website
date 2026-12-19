@@ -1,5 +1,7 @@
 ---
+import ExperienceSection from "../components/home/ExperienceSection.astro";
 import HeroSection from "../components/home/HeroSection.astro";
+import SelectedWorkSection from "../components/home/SelectedWorkSection.astro";
 import StackPipelineBoard from "../components/home/StackPipelineBoard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
@@ -7,6 +9,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <BaseLayout title="Dwiky Erlangga | Senior Data & Backend Engineer" maxWidth="wide">
   <HeroSection />
   <StackPipelineBoard />
+  <ExperienceSection />
+  <SelectedWorkSection />
   <script>
     import { initRoleTabs, initStackInspector } from "../scripts/stack-controls";
     initRoleTabs();

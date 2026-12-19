@@ -1,0 +1,44 @@
+---
+import { EXPERIENCE_ENTRIES } from "../../domain/experience";
+import SectionHeader from "../layout/SectionHeader.astro";
+import TimelineAccordionCard from "../shared/TimelineAccordionCard.astro";
+---
+
+<section
+  id="experience"
+  aria-labelledby="experience-heading"
+  class="mt-10 flex flex-col gap-4 lg:mt-16 lg:gap-[22px]"
+>
+  <SectionHeader
+    eyebrow="WHERE I'VE WORKED"
+    title="Experience"
+    titleId="experience-heading"
+  >
+    <Fragment slot="subtitle">
+      <span class="hidden lg:inline">
+        6.5+ years across Southeast Asian edutech and e-commerce. Click any role to expand details and collapse others.
+      </span>
+      <span class="lg:hidden">
+        Tap any role to expand details and collapse others.
+      </span>
+    </Fragment>
+  </SectionHeader>
+
+  <ol class="flex flex-col">
+    {EXPERIENCE_ENTRIES.map((entry, idx) => (
+      <TimelineAccordionCard
+        category={entry.category}
+        title={entry.company}
+        subtitle={entry.role}
+        dates={entry.dates}
+        location={entry.location}
+        summary={entry.summary}
+        highlights={entry.highlights}
+        tags={entry.stack}
+        defaultOpen={entry.defaultOpen}
+        groupName="experience-timeline"
+        isLast={idx === EXPERIENCE_ENTRIES.length - 1}
+      />
+    ))}
+  </ol>
+</section>
