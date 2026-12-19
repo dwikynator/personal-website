@@ -159,9 +159,26 @@ html[data-theme="grafana-dark"] [data-theme-value="grafana-dark"] {
 
 @media (forced-colors: active) {
   :root:not([data-theme="grafana-dark"]) [data-theme-value="data-stack"],
-  html[data-theme="grafana-dark"] [data-theme-value="grafana-dark"] {
+  html[data-theme="grafana-dark"] [data-theme-value="grafana-dark"],
+  .role-tab-btn[aria-selected="true"] {
     border-color: Highlight;
   }
+}
+
+.role-tab-btn {
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-muted);
+}
+
+.role-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.role-tab-btn[aria-selected="true"] {
+  background-color: var(--accent-primary);
+  color: var(--accent-on-primary);
+  font-weight: 500;
 }
 
 .theme-label-dark {

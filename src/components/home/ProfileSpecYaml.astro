@@ -1,0 +1,78 @@
+---
+import { PROFILE_SPECS } from "../../domain/profile";
+---
+
+<aside
+  aria-label="Engineer profile specification"
+  class="min-w-0 rounded-card border border-hairline bg-surface"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 rounded-t-[9px] border-b border-hairline bg-alt px-3 py-2 sm:px-4 sm:py-[10px]">
+    <span
+      id="profile-spec-filename"
+      class="font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted"
+    >
+      profile_spec.yaml
+    </span>
+
+    <div
+      role="tablist"
+      aria-labelledby="profile-spec-filename"
+      data-role-tablist
+      class="inline-flex items-center gap-[2px] rounded-control border border-hairline bg-surface p-[2px]"
+    >
+      {PROFILE_SPECS.map((spec) => {
+        const selected = spec.track === "data";
+        return (
+          <button
+            type="button"
+            id={`role-tab-${spec.track}`}
+            role="tab"
+            aria-selected={selected ? "true" : "false"}
+            aria-controls={`role-panel-${spec.track}`}
+            tabindex={selected ? 0 : -1}
+            data-role-tab={spec.track}
+            class="role-tab-btn relative rounded-chip px-2 py-1 font-mono text-[12px] leading-[1.4] tracking-[0.02em] transition-colors after:absolute after:inset-x-0 after:-inset-y-[10px] sm:px-[10px] sm:after:hidden"
+          >
+            <span class="sm:hidden">{spec.shortLabel}</span>
+            <span class="hidden sm:inline">{spec.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="min-h-[348px] px-[14px] py-3 sm:min-h-0 sm:px-[18px] sm:py-4">
+    {PROFILE_SPECS.map((spec) => (
+      <div
+        id={`role-panel-${spec.track}`}
+        role="tabpanel"
+        tabindex="0"
+        aria-labelledby={`role-tab-${spec.track}`}
+        hidden={spec.track !== "data"}
+        class="rounded-chip"
+      >
+        <code class="flex flex-col gap-[5px] break-words font-mono text-[12px] leading-[1.4] tracking-[0.02em] sm:gap-[6px]">
+          <span class="block text-ink-muted">{spec.comment}</span>
+          <span class="block"><span class="text-layer-2">kind: </span><span class="text-ink-primary">{spec.kind}</span></span>
+          <span class="block"><span class="text-layer-2">role: </span><span class="text-status-ok">"{spec.role}"</span></span>
+          <span class="block"><span class="text-layer-2">experience: </span><span class="text-layer-3">"{spec.experience}"</span></span>
+          <span class="block"><span class="text-layer-2">domains: </span><span class="text-layer-1">[{spec.domains.join(", ")}]</span></span>
+          <span class="block text-layer-2">scale:</span>
+          {spec.scale.map((entry) => (
+            <span class="block"><span class="whitespace-pre text-layer-1">{"  "}{entry.key}: </span><span class="text-ink-primary">"{entry.value}"</span></span>
+          ))}
+          <span class="block text-layer-2">focus:</span>
+          {spec.focus.map((item) => (
+            <span class="block"><span class="whitespace-pre text-ink-muted">{"  - "}</span><span class="text-ink-primary">{item}</span></span>
+          ))}
+          <span class="block"><span class="text-layer-2">stack: </span><span class="text-layer-5">[{spec.stack.join(", ")}]</span></span>
+        </code>
+      </div>
+    ))}
+  </div>
+</aside>
+
+<script>
+  import { initRoleTabs } from "../../scripts/stack-controls";
+  initRoleTabs();
+</script>

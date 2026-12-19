@@ -7,13 +7,45 @@ export type RoleTrack = "data" | "backend";
 
 export type LayerId = 1 | 2 | 3 | 4 | 5;
 
+export interface ContactChannel {
+  id: "email" | "github" | "linkedin";
+  label: string;
+  display: string;
+  href: string;
+  external: boolean;
+}
+
+export interface ProfileHero {
+  statusBadge: string;
+  name: string;
+  title: string;
+  summary: string;
+  primaryCta: {
+    label: string;
+    href: string;
+  };
+  secondaryCta: {
+    label: string;
+    mobileLabel: string;
+    href: string;
+  };
+}
+
 export interface ProfileSpec {
   track: RoleTrack;
   label: string;
-  entries: ReadonlyArray<{
+  shortLabel: string;
+  comment: string;
+  kind: string;
+  role: string;
+  experience: string;
+  domains: ReadonlyArray<string>;
+  scale: ReadonlyArray<{
     key: string;
     value: string;
   }>;
+  focus: ReadonlyArray<string>;
+  stack: ReadonlyArray<string>;
 }
 
 export interface StackTool {
