@@ -1,0 +1,76 @@
+/* Single source of truth mapped 1:1 from Figma Variables (docs/DESIGN.md §3). */
+
+:root {
+  color-scheme: light;
+
+  /* 60-30-10 Neutrals — data-stack (Light) */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-alt: #f1f5f9;
+  --dot-grid: #cbd5e1;
+  --border-hairline: #cbd5e1;
+  --border-interactive: #64748b;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  /* Brand Accent & Status */
+  --accent-primary: #0369a1;
+  --accent-on-primary: #ffffff;
+  --status-ok: #047857;
+  --status-ok-tint: #ecfdf5;
+
+  /* 5 OKLCH-Balanced Semantic Pipeline Layer Colors */
+  --layer-1: #0369a1; /* Ingest, Streaming & APIs */
+  --layer-2: #4338ca; /* Storage, Databases & Lakehouse */
+  --layer-3: #b45309; /* Languages, Search & Compute */
+  --layer-4: #047857; /* Orchestration, dbt & FinOps */
+  --layer-5: #be123c; /* Infra, Cloud & Delivery */
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radius Scale */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-footer: 12px;
+}
+
+[data-theme="grafana-dark"] {
+  color-scheme: dark;
+
+  /* 60-30-10 Neutrals — grafana-dark (Dark) */
+  --bg-canvas: #0b0e14;
+  --bg-surface: #131822;
+  --bg-alt: #1b2230;
+  --dot-grid: #232b3a;
+  --border-hairline: #232b3a;
+  --border-interactive: #64748b;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* Brand Accent & Status */
+  --accent-primary: #38bdf8;
+  --accent-on-primary: #0b0e14;
+  --status-ok: #34d399;
+  --status-ok-tint: #0d2b24;
+
+  /* 5 OKLCH-Balanced Semantic Pipeline Layer Colors */
+  --layer-1: #38bdf8;
+  --layer-2: #a5b4fc;
+  --layer-3: #fbbf24;
+  --layer-4: #34d399;
+  --layer-5: #fb7185;
+}
