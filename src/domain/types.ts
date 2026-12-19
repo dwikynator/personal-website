@@ -127,6 +127,11 @@ export interface SyntheticRow {
 }
 
 export interface PipelineWalkthrough {
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  sampleTableTitle?: string;
+  sampleBadge?: string;
   steps: ReadonlyArray<PipelineStep>;
   sampleTableCaption: string;
   sampleColumns: ReadonlyArray<string>;
@@ -144,17 +149,30 @@ export interface CaseStudyFlowNode {
   layer: LayerId;
 }
 
+export interface CaseStudyStat {
+  label: string;
+  value: string;
+  tone: "primary" | "accent" | "ok";
+}
+
 export interface CaseStudy {
   slug: string;
   caseNumber: string;
   title: string;
+  shortTitle: string;
   pillar: string;
   category: string;
   company: string;
   role: string;
   hook: string;
   headlineMetrics: ReadonlyArray<string>;
+  summaryStats: ReadonlyArray<CaseStudyStat>;
   flowNodes: ReadonlyArray<CaseStudyFlowNode>;
+  detailFlowNodes: ReadonlyArray<CaseStudyFlowNode>;
+  architectureTitle: string;
+  architectureSubtitle: string;
+  contextSubtitle: string;
+  lessonsSubtitle: string;
   flowLayers: ReadonlyArray<LayerId>;
   coreStack: ReadonlyArray<string>;
   context: string;

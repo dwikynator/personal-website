@@ -1,0 +1,85 @@
+---
+import type { PipelineWalkthrough } from "../../domain/types";
+
+interface Props {
+  walkthrough: PipelineWalkthrough;
+}
+
+const { walkthrough } = Astro.props;
+const lastColIndex = walkthrough.sampleColumns.length - 1;
+---
+
+<section
+  aria-labelledby="walkthrough-heading"
+  data-interactive-demo={walkthrough.interactiveDemoId}
+  class="flex flex-col gap-[10px] sm:gap-[14px]"
+>
+  <header class="flex flex-col gap-1 sm:gap-[5px]">
+    <p class="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.14em] text-accent">
+      {walkthrough.eyebrow ?? "WALKTHROUGH"}
+    </p>
+    <h2
+      id="walkthrough-heading"
+      class="font-sans text-[20px] font-semibold leading-[1.3] tracking-[-0.015em] text-ink-primary sm:text-[22px]"
+    >
+      {walkthrough.title ?? "Sample Event Trace"}
+    </h2>
+    {walkthrough.subtitle && (
+      <p class="font-sans text-[14px] leading-[1.5] text-ink-muted">
+        {walkthrough.subtitle}
+      </p>
+    )}
+  </header>
+
+  <div class="flex flex-col gap-3 rounded-card border border-hairline bg-surface p-[14px] sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="font-sans text-[14px] font-medium leading-[1.5] text-ink-primary">
+        {walkthrough.sampleTableTitle ?? "Event Trace"}
+      </p>
+      <span class="rounded-chip border border-hairline bg-alt px-[10px] py-1 font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-layer-3">
+        {walkthrough.sampleBadge ?? "Illustrative sample data only"}
+      </span>
+    </div>
+
+    <div
+      class="w-full overflow-x-auto rounded-control border border-hairline"
+      tabindex="0"
+      role="region"
+      aria-label="Scrollable event trace table"
+    >
+      <table class="w-full min-w-[680px] border-collapse text-left font-mono text-[12px] leading-[1.4] tracking-[0.02em]">
+        <caption class="sr-only">{walkthrough.sampleTableCaption}</caption>
+        <thead class="bg-alt text-ink-muted">
+          <tr>
+            {walkthrough.sampleColumns.map((col) => (
+              <th
+                scope="col"
+                class="whitespace-nowrap px-[14px] py-[10px] font-normal"
+              >
+                {col}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline bg-surface">
+          {walkthrough.sampleRows.map((row) => (
+            <tr>
+              {walkthrough.sampleColumns.map((col, colIdx) => (
+                <td
+                  class:list={[
+                    "whitespace-nowrap px-[14px] py-[10px]",
+                    colIdx === lastColIndex
+                      ? "text-status-ok"
+                      : "text-ink-primary",
+                  ]}
+                >
+                  {row.cells[col]}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

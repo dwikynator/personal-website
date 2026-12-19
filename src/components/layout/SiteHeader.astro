@@ -5,13 +5,14 @@ interface Props {
 
 const { currentPath = "/" } = Astro.props;
 const normalizedPath = currentPath.replace(/\/+$/, "") || "/";
+const isWork = normalizedPath.startsWith("/work/");
 const isAbout = normalizedPath === "/about";
 
 const navItems = [
-  { label: "Stack", href: "/#stack", active: false },
-  { label: "Experience", href: "/#experience", active: false },
-  { label: "Work", href: "/#work", active: false },
-  { label: "About", href: "/about", active: isAbout },
+  { label: "Stack", href: "/#stack", active: false, current: false },
+  { label: "Experience", href: "/#experience", active: false, current: false },
+  { label: "Work", href: "/#work", active: isWork, current: false },
+  { label: "About", href: "/about", active: isAbout, current: isAbout },
 ];
 ---
 
@@ -50,7 +51,7 @@ const navItems = [
       {navItems.map((item) => (
         <a
           href={item.href}
-          aria-current={item.active ? "page" : undefined}
+          aria-current={item.current ? "page" : undefined}
           class:list={[
             "inline-flex min-h-[44px] items-center underline-offset-4 decoration-hairline transition-colors hover:text-ink-primary hover:underline sm:min-h-0",
             item.active

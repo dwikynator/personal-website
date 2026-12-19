@@ -1,0 +1,56 @@
+---
+import type { CaseStudy, CaseStudyStat } from "../../domain/types";
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+
+const toneClasses: Record<CaseStudyStat["tone"], string> = {
+  primary: "text-ink-primary",
+  accent: "text-layer-1",
+  ok: "text-status-ok",
+};
+---
+
+<section
+  aria-label="Case study summary"
+  class="rounded-card border border-hairline bg-surface p-[14px] sm:p-6"
+>
+  <dl class="grid grid-cols-1 gap-[10px] sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+    {study.summaryStats.map((stat) => (
+      <div class="flex flex-col gap-[2px] rounded-control border border-hairline bg-alt px-[10px] py-2 sm:gap-1 sm:px-[14px] sm:py-[10px]">
+        <dt class="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.02em] text-ink-muted">
+          {stat.label}
+        </dt>
+        <dd
+          class:list={[
+            "font-sans text-[14px] font-medium leading-[1.5]",
+            toneClasses[stat.tone],
+          ]}
+        >
+          {stat.value}
+        </dd>
+      </div>
+    ))}
+  </dl>
+
+  {study.coreStack.length > 0 && (
+    <div class="mt-3 flex flex-wrap items-center gap-[6px] border-t border-hairline pt-3 sm:mt-4 sm:pt-4">
+      <span
+        id="core-stack-label"
+        class="mr-1 font-mono text-[12px] uppercase leading-[1.4] tracking-[0.02em] text-ink-muted"
+      >
+        Core stack:
+      </span>
+      <ul class="flex flex-wrap gap-[6px]" aria-labelledby="core-stack-label">
+        {study.coreStack.map((tool) => (
+          <li class="rounded-chip border border-hairline bg-alt px-2 py-[3px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
+            {tool}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
