@@ -1,15 +1,26 @@
 ---
+import SiteHeader from "../components/layout/SiteHeader.astro";
+import TelemetryFooter from "../components/layout/TelemetryFooter.astro";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string;
+  maxWidth?: "wide" | "article" | "about" | "narrow";
 }
 
 const {
   title,
   description = "Senior Data & Backend Engineer building reliable distributed systems and data platforms at scale.",
+  maxWidth = "wide",
 } = Astro.props;
+
+const containerWidths: Record<NonNullable<Props["maxWidth"]>, string> = {
+  wide: "max-w-[1152px] sm:max-w-[1168px] lg:max-w-[1184px]",
+  article: "max-w-[912px] sm:max-w-[928px] lg:max-w-[944px]",
+  about: "max-w-[832px] sm:max-w-[848px] lg:max-w-[864px]",
+  narrow: "max-w-[752px] sm:max-w-[768px] lg:max-w-[784px]",
+};
 ---
 
 <!doctype html>
@@ -17,13 +28,29 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <script is:inline>try{const s=localStorage.getItem("dwiky-theme");document.documentElement.dataset.theme=s==="data-stack"||s==="grafana-dark"?s:matchMedia("(prefers-color-scheme:dark)").matches?"grafana-dark":"data-stack"}catch{document.documentElement.dataset.theme="data-stack"}</script>
   </head>
-  <body>
-    <main class="mx-auto max-w-[1120px] px-6 py-20">
+  <body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <SiteHeader currentPath={Astro.url.pathname} />
+    <main
+      id="main-content"
+      tabindex="-1"
+      class:list={[
+        "mx-auto w-full flex-1 px-4 py-8 sm:px-6 sm:py-12 lg:px-8",
+        containerWidths[maxWidth],
+      ]}
+    >
       <slot />
     </main>
+    <TelemetryFooter />
+    <script>
+      import { initThemeToggle } from "../scripts/theme";
+      initThemeToggle();
+    </script>
   </body>
 </html>

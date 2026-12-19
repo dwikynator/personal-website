@@ -1,0 +1,91 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = "/" } = Astro.props;
+const normalizedPath = currentPath.replace(/\/+$/, "") || "/";
+const isAbout = normalizedPath === "/about";
+
+const navItems = [
+  { label: "Stack", href: "/#stack", active: false },
+  { label: "Experience", href: "/#experience", active: false },
+  { label: "Work", href: "/#work", active: false },
+  { label: "About", href: "/about", active: isAbout },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-hairline bg-header backdrop-blur-[10px]">
+  <div class="mx-auto grid w-full max-w-[1152px] grid-cols-[1fr_auto] items-center px-4 sm:flex sm:max-w-[1168px] sm:items-center sm:justify-between sm:px-6 sm:py-[14px] lg:max-w-[1184px] lg:px-8">
+    <a
+      href="/"
+      class="col-start-1 row-start-1 inline-flex min-h-[44px] items-center gap-2 font-mono text-[13px] font-medium leading-[1.4] text-ink-primary transition-colors hover:text-accent sm:min-h-0 sm:gap-[10px]"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+        class="size-[18px] shrink-0 sm:size-[20px]"
+      >
+        <path
+          d="M5 6L10 10M10 10L5 14M10 10H15"
+          stroke="var(--layer-1)"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+        <circle cx="4" cy="6" r="2.2" fill="var(--layer-1)"></circle>
+        <circle cx="4" cy="14" r="2.2" fill="var(--layer-4)"></circle>
+        <circle cx="16" cy="10" r="2.2" fill="var(--layer-2)"></circle>
+      </svg>
+      <span>dwiky.dev</span>
+    </a>
+
+    <nav
+      aria-label="Primary"
+      class="col-span-2 row-start-2 -mx-4 flex min-h-[44px] items-center justify-between border-t border-hairline px-4 text-[14px] font-medium leading-[1.5] sm:col-auto sm:row-auto sm:m-0 sm:ml-auto sm:mr-[28px] sm:min-h-0 sm:gap-6 sm:border-t-0 sm:px-0 sm:font-normal"
+    >
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={item.active ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-[44px] items-center underline-offset-4 decoration-hairline transition-colors hover:text-ink-primary hover:underline sm:min-h-0",
+            item.active
+              ? "font-medium text-accent"
+              : "text-ink-secondary",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div
+      role="group"
+      aria-label="Color theme"
+      class="col-start-2 row-start-1 justify-self-end py-[10px] sm:py-0"
+    >
+      <div class="inline-flex items-center gap-[2px] rounded-control border border-hairline bg-alt p-[3px]">
+        <button
+          type="button"
+          data-theme-value="data-stack"
+          aria-pressed="true"
+          class="theme-toggle-btn relative rounded-chip px-[10px] py-[5px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] transition-colors after:absolute after:inset-x-0 after:-inset-y-[9px] sm:px-[12px] sm:after:hidden"
+        >
+          Light
+        </button>
+        <button
+          type="button"
+          data-theme-value="grafana-dark"
+          aria-pressed="false"
+          class="theme-toggle-btn relative rounded-chip px-[10px] py-[5px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] transition-colors after:absolute after:inset-x-0 after:-inset-y-[9px] sm:px-[12px] sm:after:hidden"
+        >
+          Dark
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

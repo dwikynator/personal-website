@@ -1,21 +1,29 @@
 ---
+import SectionHeader from "../components/layout/SectionHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Page Not Found | Dwiky Erlangga">
-  <section class="mx-auto max-w-[720px] rounded-[10px] border border-hairline bg-surface p-8">
-    <p class="font-mono text-xs uppercase tracking-widest text-accent">404</p>
-    <h1 class="mt-2 text-2xl font-bold tracking-tight text-ink-primary">
-      Page Not Found
-    </h1>
-    <p class="mt-2 text-sm text-ink-secondary">
-      This route does not exist on dwiky.dev.
-    </p>
-    <a
-      href="/"
-      class="mt-6 inline-flex items-center rounded-[6px] bg-accent px-4 py-2 text-sm font-medium text-on-accent"
-    >
-      Back to Home
-    </a>
+<BaseLayout title="Page Not Found | Dwiky Erlangga" maxWidth="narrow">
+  <section class="rounded-card border border-hairline bg-surface p-6 sm:p-8">
+    <SectionHeader
+      as="h1"
+      eyebrow="ERROR // 404"
+      title="Page Not Found"
+      subtitle="This route does not exist on dwiky.dev."
+    />
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a
+        href="/"
+        class="inline-flex min-h-[44px] items-center rounded-control bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-opacity hover:opacity-90"
+      >
+        Back to Home
+      </a>
+      <a
+        href="/about"
+        class="inline-flex min-h-[44px] items-center rounded-control border border-interactive bg-surface px-4 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-alt"
+      >
+        About &amp; Resume
+      </a>
+    </div>
   </section>
 </BaseLayout>

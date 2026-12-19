@@ -1,0 +1,29 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  titleId?: string;
+  as?: "h1" | "h2";
+}
+
+const { eyebrow, title, subtitle, titleId, as = "h2" } = Astro.props;
+const Heading = as;
+---
+
+<header class="flex flex-col gap-1 sm:gap-[6px]">
+  <p class="font-mono text-[12px] font-normal uppercase leading-[1.4] tracking-[0.14em] text-accent">
+    {eyebrow}
+  </p>
+  <Heading
+    id={titleId}
+    class="font-sans text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-ink-primary sm:text-[32px]"
+  >
+    {title}
+  </Heading>
+  {subtitle && (
+    <p class="font-sans text-[14px] font-normal leading-[1.5] text-ink-muted">
+      {subtitle}
+    </p>
+  )}
+</header>

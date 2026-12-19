@@ -1,17 +1,15 @@
 ---
+import SectionHeader from "../components/layout/SectionHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Dwiky Erlangga | Senior Data & Backend Engineer">
-  <section class="rounded-[10px] border border-hairline bg-surface p-8">
-    <p class="font-mono text-xs uppercase tracking-widest text-accent">
-      dwiky.dev
-    </p>
-    <h1 class="mt-2 text-3xl font-bold tracking-tight text-ink-primary">
-      Dwiky Erlangga
-    </h1>
-    <p class="mt-2 text-base text-ink-secondary">
-      Senior Data &amp; Backend Engineer
-    </p>
+<BaseLayout title="Dwiky Erlangga | Senior Data & Backend Engineer" maxWidth="wide">
+  <section class="rounded-card border border-hairline bg-surface p-6 sm:p-8">
+    <SectionHeader
+      as="h1"
+      eyebrow="DWIKY.DEV"
+      title="Dwiky Erlangga"
+      subtitle="Senior Data & Backend Engineer"
+    />
   </section>
 </BaseLayout>

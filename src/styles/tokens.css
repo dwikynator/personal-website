@@ -3,10 +3,11 @@
 :root {
   color-scheme: light;
 
-  /* 60-30-10 Neutrals — data-stack (Light) */
+  /* 60-30-10 neutrals for data-stack (Light) */
   --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
   --bg-alt: #f1f5f9;
+  --bg-header: rgba(255, 255, 255, 0.88);
   --dot-grid: #cbd5e1;
   --border-hairline: #cbd5e1;
   --border-interactive: #64748b;
@@ -49,10 +50,11 @@
 [data-theme="grafana-dark"] {
   color-scheme: dark;
 
-  /* 60-30-10 Neutrals — grafana-dark (Dark) */
+  /* 60-30-10 neutrals for grafana-dark (Dark) */
   --bg-canvas: #0b0e14;
   --bg-surface: #131822;
   --bg-alt: #1b2230;
+  --bg-header: rgba(19, 24, 34, 0.88);
   --dot-grid: #232b3a;
   --border-hairline: #232b3a;
   --border-interactive: #64748b;
