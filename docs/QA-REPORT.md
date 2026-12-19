@@ -6,7 +6,7 @@
 > **Viewports & Themes Tested:** Desktop (`1440×900`), Mobile (`390×844`) · Light (`data-stack`), Dark (`grafana-dark`)
 > **Routes Covered:** `/`, `/work/multi-cloud-cdc-migration`, `/work/clickhouse-vs-bigquery-evaluation`, `/work/platform-finops-compute-scheduling`, `/work/multi-country-league-ranking`, `/about`, `/404`
 > **Antislop Audit Mode:** `after` (UI, copywriting, human/a11y, and code comments)
-> **Status:** `QA-01` through `QA-15` fixed and verified on 2026-12-19 (0 P0 / 0 P1 / 0 P2 open defects; pending commit approval for `QA-15`).
+> **Status:** **QA SIGN-OFF — GO for Phase 6 Release** (`QA-01` through `QA-15` independently verified fixed across commits `a71c8e1` and `3b55658`, 2026-12-19; 0 P0 / 0 P1 / 0 P2 open defects, 0 regressions).
 
 ---
 
@@ -306,3 +306,12 @@ An independent re-verification pass was executed against commit `a71c8e1` (`npm 
   - Home `/` (`1024×768` Light): Clean wrapped `3+1` layout with compact `14×10` SVGs and `4.00px` row-1 spacing (no stretched or row-start dangling arrows).
   - All 4 `/work/[slug]` routes (`1440×900` & `1024×768` Light): All 5 pills render on **1 row** (`Δtop = 0.00px`, `ol = 838×57.80px`), `18×12` SVG arrows, all 16 arrows centered within **`|L - R| <= 0.01px`** (`4.60px` to `14.84px`).
   - Mobile (`390×844` Light): `0` overflow across all routes; compact `14×10` SVG arrows.
+
+### Independent QA Recheck Sign-Off (`QA-15`, Commit `3b55658`, 2026-12-19)
+- **Verdict:** **PASS — VERIFIED FIXED** (`0` console errors, `0px` mobile overflow, identical geometry in Light `data-stack` and Dark `grafana-dark`).
+- **Measured Desktop `1440×900` Centering (`|leftGap - rightGap|`):**
+  - `/` (all 4 cards, `16×12` SVG arrows, `Δtop = 0px`): Card 1 `14.406 / 14.414px` (`0.008px`), Card 2 `3.250 / 3.250px` (`0.000px`), Card 3 `11.930 / 11.930–11.938px` (`<= 0.008px`), Card 4 `8.211 / 8.211px` (`0.000px`).
+  - `/work/multi-cloud-cdc-migration` (`18×12` SVG arrows, `Δtop = 0px`): `13.906 / 13.906–13.914px` (`<= 0.008px`).
+  - `/work/clickhouse-vs-bigquery-evaluation` (`18×12` SVG arrows, `Δtop = 0px`): `4.602–4.609 / 4.609px` (`<= 0.008px`).
+- **Measured Mobile `390×844`:** `0px` horizontal overflow on all 3 routes; `14×10` SVG arrows; clean wrapping with zero clipping or collision.
+- **Release Gate:** **15 / 15 findings closed — GO for Phase 6 (Release & Vercel Deployment).**
