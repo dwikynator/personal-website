@@ -5,6 +5,7 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://dwiky.dev",
   output: "static",
+  trailingSlash: "never",
   build: {
     inlineStylesheets: "always",
   },
