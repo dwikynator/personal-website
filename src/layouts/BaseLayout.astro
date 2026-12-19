@@ -32,7 +32,7 @@ const containerWidths: Record<NonNullable<Props["maxWidth"]>, string> = {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <script is:inline>try{const s=localStorage.getItem("dwiky-theme");document.documentElement.dataset.theme=s==="data-stack"||s==="grafana-dark"?s:matchMedia("(prefers-color-scheme:dark)").matches?"grafana-dark":"data-stack"}catch{document.documentElement.dataset.theme="data-stack"}</script>
+    <script is:inline>try{const s=localStorage.getItem("dwiky-theme");document.documentElement.dataset.theme=s=="data-stack"||s=="grafana-dark"?s:matchMedia("(prefers-color-scheme:dark)").matches?"grafana-dark":"data-stack"}catch{}</script>
   </head>
   <body id="top">
     <a href="#main-content" class="skip-link">Skip to main content</a>

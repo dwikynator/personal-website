@@ -7,6 +7,39 @@ export type RoleTrack = "data" | "backend";
 
 export type LayerId = 1 | 2 | 3 | 4 | 5;
 
+export type TechIconId =
+  | "kafka"
+  | "maxwell-cdc"
+  | "pubsub"
+  | "beam"
+  | "grpc"
+  | "graphql"
+  | "duckdb"
+  | "bigquery"
+  | "clickhouse"
+  | "mysql"
+  | "postgres"
+  | "iceberg-parquet"
+  | "go"
+  | "python"
+  | "elasticsearch"
+  | "spark"
+  | "redis"
+  | "neo4j"
+  | "sql"
+  | "airflow"
+  | "dbt"
+  | "argo"
+  | "azkaban"
+  | "finops"
+  | "grafana"
+  | "kubernetes"
+  | "docker"
+  | "gcp"
+  | "tencent-cloud"
+  | "terraform"
+  | "github-actions";
+
 export interface ContactChannel {
   id: "email" | "github" | "linkedin";
   label: string;
@@ -51,7 +84,8 @@ export interface ProfileSpec {
 export interface StackTool {
   id: string;
   name: string;
-  iconId: string;
+  shortName?: string;
+  iconId: TechIconId;
   layer: LayerId;
   tracks: ReadonlyArray<RoleTrack>;
   productionUsage: string;

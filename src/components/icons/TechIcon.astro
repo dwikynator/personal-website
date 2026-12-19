@@ -1,0 +1,284 @@
+---
+import type { TechIconId } from "../../domain/types";
+
+interface IconPath {
+  d: string;
+  strokeWidth?: string;
+  strokeLinecap?: "round" | "butt" | "square";
+  strokeLinejoin?: "round" | "miter" | "bevel";
+  filled?: boolean;
+}
+
+interface IconDef {
+  viewBox: string;
+  paths: ReadonlyArray<IconPath>;
+}
+
+const ICONS: Record<TechIconId, IconDef> = {
+  kafka: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M9.6 10C9.6 11.4359 8.43594 12.6 7 12.6C5.56406 12.6 4.4 11.4359 4.4 10C4.4 8.56406 5.56406 7.4 7 7.4C8.43594 7.4 9.6 8.56406 9.6 10Z", strokeWidth: "1.7" },
+      { d: "M8.8 3.8C8.8 4.79411 7.99411 5.6 7 5.6C6.00589 5.6 5.2 4.79411 5.2 3.8C5.2 2.80589 6.00589 2 7 2C7.99411 2 8.8 2.80589 8.8 3.8Z", strokeWidth: "1.6" },
+      { d: "M8.8 16.2C8.8 17.1941 7.99411 18 7 18C6.00589 18 5.2 17.1941 5.2 16.2C5.2 15.2059 6.00589 14.4 7 14.4C7.99411 14.4 8.8 15.2059 8.8 16.2Z", strokeWidth: "1.6" },
+      { d: "M16 6.2C16 7.19411 15.1941 8 14.2 8C13.2059 8 12.4 7.19411 12.4 6.2C12.4 5.20589 13.2059 4.4 14.2 4.4C15.1941 4.4 16 5.20589 16 6.2Z", strokeWidth: "1.6" },
+      { d: "M16 13.8C16 14.7941 15.1941 15.6 14.2 15.6C13.2059 15.6 12.4 14.7941 12.4 13.8C12.4 12.8059 13.2059 12 14.2 12C15.1941 12 16 12.8059 16 13.8Z", strokeWidth: "1.6" },
+      { d: "M7 5.6V7.4M7 12.6V14.4M9.2 8.7L12.6 7M9.2 11.3L12.6 13", strokeWidth: "1.6", strokeLinecap: "round" },
+    ],
+  },
+  "maxwell-cdc": {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M3 6.5H12.5L16.5 10L12.5 13.5H3", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round" },
+      { d: "M3 10H11.5M6 4V16", strokeWidth: "1.7", strokeLinecap: "round" },
+    ],
+  },
+  pubsub: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M12.6 10C12.6 11.4359 11.4359 12.6 10 12.6C8.56406 12.6 7.4 11.4359 7.4 10C7.4 8.56406 8.56406 7.4 10 7.4C11.4359 7.4 12.6 8.56406 12.6 10Z", strokeWidth: "1.7" },
+      { d: "M11.6 3.5C11.6 4.38366 10.8837 5.1 10 5.1C9.11634 5.1 8.4 4.38366 8.4 3.5C8.4 2.61634 9.11634 1.9 10 1.9C10.8837 1.9 11.6 2.61634 11.6 3.5Z", strokeWidth: "1.6" },
+      { d: "M6 13.5C6 14.3837 5.28366 15.1 4.4 15.1C3.51634 15.1 2.8 14.3837 2.8 13.5C2.8 12.6163 3.51634 11.9 4.4 11.9C5.28366 11.9 6 12.6163 6 13.5Z", strokeWidth: "1.6" },
+      { d: "M17.2 13.5C17.2 14.3837 16.4837 15.1 15.6 15.1C14.7163 15.1 14 14.3837 14 13.5C14 12.6163 14.7163 11.9 15.6 11.9C16.4837 11.9 17.2 12.6163 17.2 13.5Z", strokeWidth: "1.6" },
+      { d: "M10 5.1V7.4M7.7 11.4L5.8 12.6M12.3 11.4L14.2 12.6", strokeWidth: "1.6" },
+    ],
+  },
+  beam: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M3 6L10 10M10 10L17 6M10 10H3M10 10H17M10 10L3 14M10 10L17 14", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round" },
+    ],
+  },
+  grpc: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M3 7H15.5M12.5 10L15.5 7L12.5 4M17 13H4.5M7.5 16L4.5 13L7.5 10", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round" },
+    ],
+  },
+  graphql: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M10 2.8L16.2 6.4V13.6L10 17.2L3.8 13.6V6.4L10 2.8Z", strokeWidth: "1.6", strokeLinejoin: "round" },
+      { d: "M10 3.2L15.8 13.2H4.2L10 3.2Z", strokeWidth: "1.4", strokeLinejoin: "round" },
+    ],
+  },
+  duckdb: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M17.2 10C17.2 13.9764 13.9764 17.2 10 17.2C6.02355 17.2 2.8 13.9764 2.8 10C2.8 6.02355 6.02355 2.8 10 2.8C13.9764 2.8 17.2 6.02355 17.2 10Z", strokeWidth: "1.7" },
+      { d: "M10.6 10C10.6 11.4359 9.43594 12.6 8 12.6C6.56406 12.6 5.4 11.4359 5.4 10C5.4 8.56406 6.56406 7.4 8 7.4C9.43594 7.4 10.6 8.56406 10.6 10Z", strokeWidth: "1.6" },
+      { d: "M12.2 8.8H14.5C15.1 8.8 15.6 9.3 15.6 10C15.6 10.7 15.1 11.2 14.5 11.2H12.2", strokeWidth: "1.6", strokeLinecap: "round" },
+    ],
+  },
+  bigquery: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M15 9.2C15 12.4033 12.4033 15 9.2 15C5.99675 15 3.4 12.4033 3.4 9.2C3.4 5.99675 5.99675 3.4 9.2 3.4C12.4033 3.4 15 5.99675 15 9.2Z", strokeWidth: "1.7" },
+      { d: "M13.5 13.5L17 17", strokeWidth: "1.9", strokeLinecap: "round" },
+      { d: "M6.8 11.5V9.5M9.2 11.5V7M11.6 11.5V8.5", strokeWidth: "1.7", strokeLinecap: "round" },
+    ],
+  },
+  clickhouse: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M4 4.5V15.5M7.5 4.5V15.5M11 4.5V15.5M14.5 4.5V15.5M17 8.2V11.8", strokeWidth: "1.9", strokeLinecap: "round" },
+    ],
+  },
+  mysql: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M16.2 5.2C16.2 6.52548 13.4242 7.6 10 7.6C6.57583 7.6 3.8 6.52548 3.8 5.2C3.8 3.87452 6.57583 2.8 10 2.8C13.4242 2.8 16.2 3.87452 16.2 5.2Z", strokeWidth: "1.7" },
+      { d: "M3.8 5.2V14.8C3.8 16.1 6.6 17.2 10 17.2C13.4 17.2 16.2 16.1 16.2 14.8V5.2", strokeWidth: "1.7" },
+      { d: "M3.8 10C3.8 11.3 6.6 12.4 10 12.4C13.4 12.4 16.2 11.3 16.2 10", strokeWidth: "1.6" },
+    ],
+  },
+  postgres: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M5.5 6.5C5.5 4.2 7.5 3 10 3C12.8 3 15 4.6 15 7.5C15 10.5 13.5 12 12.5 14.5C12.1 15.8 11.2 17 10 17C8.8 17 8.4 15.6 8.4 14.2V11.5", strokeWidth: "1.7", strokeLinecap: "round" },
+      { d: "M5.5 6.5C4.2 6.5 3.5 7.6 3.5 9C3.5 10.6 4.7 11.5 6.2 11.5H10", strokeWidth: "1.7", strokeLinecap: "round" },
+      { d: "M11.5 8.1C11.9971 8.1 12.4 7.69706 12.4 7.2C12.4 6.70294 11.9971 6.3 11.5 6.3C11.0029 6.3 10.6 6.70294 10.6 7.2C10.6 7.69706 11.0029 8.1 11.5 8.1Z", filled: true },
+    ],
+  },
+  "iceberg-parquet": {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M10 3L16.5 11.5H3.5L10 3Z", strokeWidth: "1.7", strokeLinejoin: "round" },
+      { d: "M4.5 14.2H15.5M6.5 17H13.5", strokeWidth: "1.7", strokeLinecap: "round" },
+    ],
+  },
+  go: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M3 7.5H6.5M2.5 10H5.5M3.5 12.5H6.5", strokeWidth: "1.6", strokeLinecap: "round" },
+      { d: "M11.8 7.5C10 7.5 8.5 8.6 8.5 10.2C8.5 11.8 10 12.8 11.8 12.8H13V10.5H11.2", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round" },
+      { d: "M18.1 10.2C18.1 11.4703 17.0703 12.5 15.8 12.5C14.5297 12.5 13.5 11.4703 13.5 10.2C13.5 8.92974 14.5297 7.9 15.8 7.9C17.0703 7.9 18.1 8.92974 18.1 10.2Z", strokeWidth: "1.7" },
+    ],
+  },
+  python: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M10 3C7.2 3 6.8 4.2 6.8 5.8V7.5H11.5V8.5H5.5C3.9 8.5 3 9.7 3 11.5C3 13.3 3.9 14.5 5.5 14.5H6.8V12.5C6.8 11.1 7.9 10 9.4 10H12.5C13.6 10 14.5 9.1 14.5 8V5.8C14.5 4.2 13 3 10 3Z", strokeWidth: "1.5", strokeLinejoin: "round" },
+      { d: "M10 17C12.8 17 13.2 15.8 13.2 14.2V12.5H8.5V11.5H14.5C16.1 11.5 17 10.3 17 8.5", strokeWidth: "1.5", strokeLinecap: "round", strokeLinejoin: "round" },
+    ],
+  },
+  elasticsearch: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M4.5 6.8C5.8 4.6 8.2 3.2 11 3.2C13.4 3.2 15.5 4.4 16.8 6.2", strokeWidth: "1.7", strokeLinecap: "round" },
+      { d: "M3.2 10H14.8", strokeWidth: "1.8", strokeLinecap: "round" },
+      { d: "M4.5 13.2C5.8 15.4 8.2 16.8 11 16.8C13.4 16.8 15.5 15.6 16.8 13.8", strokeWidth: "1.7", strokeLinecap: "round" },
+    ],
+  },
+  spark: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M10 2.5L11.8 8L17.5 8.2L12.9 11.6L14.6 17.2L10 13.8L5.4 17.2L7.1 11.6L2.5 8.2L8.2 8L10 2.5Z", strokeWidth: "1.6", strokeLinejoin: "round" },
+    ],
+  },
+  redis: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M10 3.5L17 6.8L10 10L3 6.8L10 3.5Z", strokeWidth: "1.6", strokeLinejoin: "round" },
+      { d: "M3 10.2L10 13.4L17 10.2M3 13.6L10 16.8L17 13.6", strokeWidth: "1.6", strokeLinecap: "round", strokeLinejoin: "round" },
+    ],
+  },
+  neo4j: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M8.2 6C8.2 7.21503 7.21503 8.2 6 8.2C4.78497 8.2 3.8 7.21503 3.8 6C3.8 4.78497 4.78497 3.8 6 3.8C7.21503 3.8 8.2 4.78497 8.2 6Z", strokeWidth: "1.6" },
+      { d: "M16.5 6.5C16.5 7.60457 15.6046 8.5 14.5 8.5C13.3954 8.5 12.5 7.60457 12.5 6.5C12.5 5.39543 13.3954 4.5 14.5 4.5C15.6046 4.5 16.5 5.39543 16.5 6.5Z", strokeWidth: "1.6" },
+      { d: "M12.9 14.5C12.9 15.8255 11.8255 16.9 10.5 16.9C9.17452 16.9 8.1 15.8255 8.1 14.5C8.1 13.1745 9.17452 12.1 10.5 12.1C11.8255 12.1 12.9 13.1745 12.9 14.5Z", strokeWidth: "1.6" },
+      { d: "M8.1 6.2L12.5 6.4M7.2 8L9.3 12.4M13.6 8.4L11.8 12.4", strokeWidth: "1.5" },
+    ],
+  },
+  sql: {
+    viewBox: "0 0 14 14",
+    paths: [
+      { d: "M3.5 2.8H10.5C11.2732 2.8 11.9 3.4268 11.9 4.2V9.8C11.9 10.5732 11.2732 11.2 10.5 11.2H3.5C2.7268 11.2 2.1 10.5732 2.1 9.8V4.2C2.1 3.4268 2.7268 2.8 3.5 2.8Z", strokeWidth: "1.26" },
+      { d: "M2.1 5.95H11.9M5.95 5.95V11.2", strokeWidth: "1.12" },
+    ],
+  },
+  airflow: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M10 10V3.2C12.5 3.2 14.5 5 14.5 7.2L10 10ZM10 10H16.8C16.8 12.5 15 14.5 12.8 14.5L10 10ZM10 10V16.8C7.5 16.8 5.5 15 5.5 12.8L10 10ZM10 10H3.2C3.2 7.5 5 5.5 7.2 5.5L10 10Z", strokeWidth: "1.5", strokeLinejoin: "round" },
+    ],
+  },
+  dbt: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M4 4L16 16M16 4L4 16", strokeWidth: "1.8", strokeLinecap: "round" },
+      { d: "M12.4 10C12.4 11.3255 11.3255 12.4 10 12.4C8.67452 12.4 7.6 11.3255 7.6 10C7.6 8.67452 8.67452 7.6 10 7.6C11.3255 7.6 12.4 8.67452 12.4 10Z", strokeWidth: "1.6" },
+    ],
+  },
+  argo: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M6.5 10C6.5 11.1046 5.60457 12 4.5 12C3.39543 12 2.5 11.1046 2.5 10C2.5 8.89543 3.39543 8 4.5 8C5.60457 8 6.5 8.89543 6.5 10Z", strokeWidth: "1.7" },
+      { d: "M17.5 5C17.5 6.10457 16.6046 7 15.5 7C14.3954 7 13.5 6.10457 13.5 5C13.5 3.89543 14.3954 3 15.5 3C16.6046 3 17.5 3.89543 17.5 5Z", strokeWidth: "1.7" },
+      { d: "M17.5 15C17.5 16.1046 16.6046 17 15.5 17C14.3954 17 13.5 16.1046 13.5 15C13.5 13.8954 14.3954 13 15.5 13C16.6046 13 17.5 13.8954 17.5 15Z", strokeWidth: "1.7" },
+      { d: "M6.5 9.2L13.5 5.8M6.5 10.8L13.5 14.2", strokeWidth: "1.7", strokeLinecap: "round" },
+    ],
+  },
+  azkaban: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M4 4H7C7.55228 4 8 4.44772 8 5V7.5C8 8.05228 7.55228 8.5 7 8.5H4C3.44772 8.5 3 8.05228 3 7.5V5C3 4.44772 3.44772 4 4 4Z", strokeWidth: "1.6" },
+      { d: "M13 4H16C16.5523 4 17 4.44772 17 5V7.5C17 8.05228 16.5523 8.5 16 8.5H13C12.4477 8.5 12 8.05228 12 7.5V5C12 4.44772 12.4477 4 13 4Z", strokeWidth: "1.6" },
+      { d: "M8.5 12H11.5C12.0523 12 12.5 12.4477 12.5 13V15.5C12.5 16.0523 12.0523 16.5 11.5 16.5H8.5C7.94772 16.5 7.5 16.0523 7.5 15.5V13C7.5 12.4477 7.94772 12 8.5 12Z", strokeWidth: "1.6" },
+      { d: "M5.5 8.5V10.5H14.5V8.5M10 10.5V12", strokeWidth: "1.6" },
+    ],
+  },
+  finops: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M3.5 14.5L8 10L11.5 12.5L16.5 6.5", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" },
+      { d: "M13 6.5H16.5V10", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" },
+    ],
+  },
+  grafana: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M16.8 10C16.8 13.7555 13.7555 16.8 10 16.8C6.24446 16.8 3.2 13.7555 3.2 10C3.2 6.24446 6.24446 3.2 10 3.2C13.7555 3.2 16.8 6.24446 16.8 10Z", strokeWidth: "1.6" },
+      { d: "M10 10L14 7M6 12.5H14", strokeWidth: "1.6", strokeLinecap: "round" },
+    ],
+  },
+  kubernetes: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M10 2.5L16.5 6.2V13.8L10 17.5L3.5 13.8V6.2L10 2.5Z", strokeWidth: "1.6", strokeLinejoin: "round" },
+      { d: "M12.2 10C12.2 11.215 11.215 12.2 10 12.2C8.78497 12.2 7.8 11.215 7.8 10C7.8 8.78497 8.78497 7.8 10 7.8C11.215 7.8 12.2 8.78497 12.2 10Z", strokeWidth: "1.6" },
+      { d: "M10 5V7.8M10 12.2V15M5.8 7.5L8.1 8.9M11.9 11.1L14.2 12.5M14.2 7.5L11.9 8.9M8.1 11.1L5.8 12.5", strokeWidth: "1.4", strokeLinecap: "round" },
+    ],
+  },
+  docker: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M4 7H7V9.6H4V7Z", strokeWidth: "1.4" },
+      { d: "M7.8 7H10.8V9.6H7.8V7Z", strokeWidth: "1.4" },
+      { d: "M11.6 7H14.6V9.6H11.6V7Z", strokeWidth: "1.4" },
+      { d: "M7.8 3.8H10.8V6.4H7.8V3.8Z", strokeWidth: "1.4" },
+      { d: "M2.5 11.2H16.5C17.2 11.2 17.8 10.6 17.8 9.8C17.5 13.8 14.2 16.2 9.5 16.2C5.2 16.2 2.5 14.2 2.5 11.2Z", strokeWidth: "1.6", strokeLinejoin: "round" },
+    ],
+  },
+  gcp: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M6.5 15H14.2C16 15 17.4 13.6 17.4 11.8C17.4 10.1 16.1 8.8 14.5 8.6C13.9 6.1 11.7 4.4 9.1 4.4C6.1 4.4 3.6 6.8 3.6 9.9C3.6 10.2 3.6 10.5 3.7 10.8C2.9 11.4 2.6 12.2 2.6 13.1C2.6 14.2 4.2 15 6.5 15Z", strokeWidth: "1.7", strokeLinejoin: "round" },
+    ],
+  },
+  "tencent-cloud": {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M4.5 14.5H15.2C16.6 14.5 17.6 13.5 17.6 12.2C17.6 10.9 16.6 9.9 15.3 9.8C15 7.5 13 5.8 10.5 5.8C8.3 5.8 6.4 7.3 5.9 9.4C4.2 9.6 2.8 10.8 2.8 12.3C2.8 13.6 3.6 14.5 4.5 14.5Z", strokeWidth: "1.7" },
+      { d: "M8 10.5H12M10 10.5V14.2", strokeWidth: "1.6", strokeLinecap: "round" },
+    ],
+  },
+  terraform: {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M3.5 4.2L8.2 6.9V12.1L3.5 9.4V4.2ZM9.2 7.5L13.9 10.2V15.4L9.2 12.7V7.5ZM14.9 6.8L17.5 5.3V10.5L14.9 12V6.8Z", strokeWidth: "1.5", strokeLinejoin: "round" },
+    ],
+  },
+  "github-actions": {
+    viewBox: "0 0 20 20",
+    paths: [
+      { d: "M16.8 10C16.8 13.7555 13.7555 16.8 10 16.8C6.24446 16.8 3.2 13.7555 3.2 10C3.2 6.24446 6.24446 3.2 10 3.2C13.7555 3.2 16.8 6.24446 16.8 10Z", strokeWidth: "1.6" },
+      { d: "M8.5 7.2L13.2 10L8.5 12.8V7.2Z", strokeWidth: "1.6", strokeLinejoin: "round" },
+    ],
+  },
+};
+
+interface Props {
+  id: TechIconId;
+  size?: number;
+  class?: string;
+}
+
+const { id, size = 14, class: className } = Astro.props;
+const icon = ICONS[id];
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox={icon.viewBox}
+  fill="none"
+  aria-hidden="true"
+  class:list={["shrink-0", className]}
+>
+  {icon.paths.map((p) =>
+    p.filled ? (
+      <path d={p.d} fill="currentColor" />
+    ) : (
+      <path
+        d={p.d}
+        stroke="currentColor"
+        stroke-width={p.strokeWidth}
+        stroke-linecap={p.strokeLinecap}
+        stroke-linejoin={p.strokeLinejoin}
+      />
+    ),
+  )}
+</svg>

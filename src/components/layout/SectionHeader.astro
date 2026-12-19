@@ -21,9 +21,15 @@ const Heading = as;
   >
     {title}
   </Heading>
-  {subtitle && (
+  {subtitle ? (
     <p class="font-sans text-[14px] font-normal leading-[1.5] text-ink-muted">
       {subtitle}
     </p>
+  ) : (
+    Astro.slots.has("subtitle") && (
+      <p class="font-sans text-[14px] font-normal leading-[1.5] text-ink-muted">
+        <slot name="subtitle" />
+      </p>
+    )
   )}
 </header>

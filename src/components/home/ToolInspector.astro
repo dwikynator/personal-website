@@ -1,0 +1,38 @@
+<aside
+  aria-label="Tool production usage inspector"
+  class="hidden lg:block"
+>
+  <div
+    data-idle
+    class="flex items-center justify-between gap-4 rounded-[8px] border border-hairline bg-alt px-[18px] py-[13px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted"
+  >
+    <p>
+      Click any tool above to inspect how I used it in production across edutech
+      and e-commerce systems.
+    </p>
+    <span class="shrink-0">STATE: IDLE</span>
+  </div>
+
+  <div
+    data-insp
+    hidden
+    class="inspector-panel rounded-[8px] border border-l-4 bg-surface p-4"
+  >
+    <div class="flex items-center justify-between gap-4 font-mono text-[12px] leading-[1.4] tracking-[0.02em]">
+      <p data-t style="color: var(--stage-color)"></p>
+      <button
+        type="button"
+        data-close
+        class="inline-flex shrink-0 items-center gap-1 rounded-chip px-2 py-1 text-ink-muted transition-colors hover:text-ink-primary"
+      >
+        <span>Close<span class="sr-only"> tool inspector</span></span>
+        <span aria-hidden="true">&#x2715;</span>
+      </button>
+    </div>
+    <p
+      data-b
+      class="mt-2 font-sans text-[14px] leading-[1.5] text-ink-secondary"
+    >
+    </p>
+  </div>
+</aside>

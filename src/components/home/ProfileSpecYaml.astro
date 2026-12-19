@@ -17,7 +17,7 @@ import { PROFILE_SPECS } from "../../domain/profile";
     <div
       role="tablist"
       aria-labelledby="profile-spec-filename"
-      data-role-tablist
+      data-tabs
       class="inline-flex items-center gap-[2px] rounded-control border border-hairline bg-surface p-[2px]"
     >
       {PROFILE_SPECS.map((spec) => {
@@ -30,7 +30,7 @@ import { PROFILE_SPECS } from "../../domain/profile";
             aria-selected={selected ? "true" : "false"}
             aria-controls={`role-panel-${spec.track}`}
             tabindex={selected ? 0 : -1}
-            data-role-tab={spec.track}
+            data-r={spec.track}
             class="role-tab-btn relative rounded-chip px-2 py-1 font-mono text-[12px] leading-[1.4] tracking-[0.02em] transition-colors after:absolute after:inset-x-0 after:-inset-y-[10px] sm:px-[10px] sm:after:hidden"
           >
             <span class="sm:hidden">{spec.shortLabel}</span>
@@ -71,8 +71,3 @@ import { PROFILE_SPECS } from "../../domain/profile";
     ))}
   </div>
 </aside>
-
-<script>
-  import { initRoleTabs } from "../../scripts/stack-controls";
-  initRoleTabs();
-</script>

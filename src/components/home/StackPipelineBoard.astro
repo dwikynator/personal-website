@@ -1,0 +1,112 @@
+---
+import { STACK_STAGES } from "../../domain/stack";
+import TechIcon from "../icons/TechIcon.astro";
+import SectionHeader from "../layout/SectionHeader.astro";
+import ToolInspector from "./ToolInspector.astro";
+---
+
+<section
+  id="stack"
+  aria-labelledby="stack-heading"
+  data-board
+  class="mt-10 flex flex-col gap-[14px] lg:mt-16 lg:gap-[22px]"
+>
+  <SectionHeader
+    eyebrow="TOOLS & ARCHITECTURE"
+    title="Core Stack"
+    titleId="stack-heading"
+  >
+    <Fragment slot="subtitle">
+      <span class="hidden lg:inline">
+        Synced to the <span class="role-lens-data">Data Engineer</span><span class="role-lens-backend">Backend Engineer</span> lens in profile_spec.yaml. Click any tool to inspect real production usage.
+      </span>
+      <span class="lg:hidden">
+        Tap any tool inside a stage to expand production usage inline right below that stage.
+      </span>
+    </Fragment>
+  </SectionHeader>
+
+  <div class="grid grid-cols-1 gap-[14px] lg:grid-cols-5 lg:gap-3">
+    {STACK_STAGES.map((stage) => (
+      <div
+        class:list={[
+          `stage-l${stage.layer}`,
+          "flex min-w-0 flex-col rounded-[8px] border border-hairline bg-surface",
+        ]}
+      >
+        <div
+          class="h-1 w-full rounded-t-[7px]"
+          style="background-color: var(--stage-color)"
+          aria-hidden="true"
+        />
+        <div class="flex flex-col gap-[10px] p-[14px]">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-sans text-[16px] font-semibold leading-[1.4] tracking-[-0.005em] text-ink-primary lg:text-[14px] lg:font-medium lg:leading-[1.5] lg:tracking-normal">
+              {stage.title}
+            </h3>
+            <span
+              class="shrink-0 font-mono text-[12px] leading-[1.4] tracking-[0.02em]"
+              style="color: var(--stage-color)"
+            >
+              {stage.index}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-2 lg:flex-col lg:gap-[6px]">
+            {stage.tools.map((tool) => (
+              <button
+                type="button"
+                aria-pressed="false"
+                data-tool
+                data-stage={stage.id}
+                data-layer={String(stage.layer)}
+                data-title={`${stage.index}  |  ${stage.title}  |  ${tool.name}`}
+                data-short={`${stage.index}  |  ${tool.name}`}
+                data-usage={tool.productionUsage}
+                data-tracks={tool.tracks.join(" ")}
+                class="stack-pill inline-flex min-h-[44px] items-center gap-[6px] rounded-[5px] px-[10px] py-[10px] text-left font-mono text-[12px] leading-[1.4] tracking-[0.02em] transition-colors lg:min-h-0 lg:w-full lg:gap-[7px] lg:px-[9px] lg:py-[6px]"
+              >
+                <span class="stack-pill-icon inline-flex shrink-0">
+                  <TechIcon id={tool.iconId} size={14} />
+                </span>
+                {tool.shortName ? (
+                  <>
+                    <span class="lg:hidden">{tool.shortName}</span>
+                    <span class="hidden lg:inline">{tool.name}</span>
+                  </>
+                ) : (
+                  <span>{tool.name}</span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <div
+            data-drawer={stage.id}
+            hidden
+            class="inspector-panel rounded-control border border-l-[3px] bg-alt p-3 lg:hidden"
+          >
+            <div class="flex items-center justify-between gap-2 font-mono text-[12px] leading-[1.4] tracking-[0.02em]">
+              <span data-t style="color: var(--stage-color)" />
+              <button
+                type="button"
+                data-close
+                class="-my-2 inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-chip px-2 text-ink-muted transition-colors hover:text-ink-primary"
+              >
+                <span>Close<span class="sr-only"> tool inspector</span></span>
+                <span aria-hidden="true">&#x2715;</span>
+              </button>
+            </div>
+            <p
+              data-b
+              class="mt-2 font-sans text-[14px] leading-[1.5] text-ink-secondary"
+            />
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p class="sr-only" aria-live="polite" data-ann></p>
+  <ToolInspector />
+</section>

@@ -1,73 +1,37 @@
-export type ThemeName = "data-stack" | "grafana-dark";
-
-export const THEME_STORAGE_KEY = "dwiky-theme";
-
-function isTheme(value: string | null | undefined): value is ThemeName {
-  return value === "data-stack" || value === "grafana-dark";
-}
-
-function readStoredTheme(): ThemeName | null {
-  try {
-    const value = localStorage.getItem(THEME_STORAGE_KEY);
-    return isTheme(value) ? value : null;
-  } catch {
-    return null;
-  }
-}
-
-export function getActiveTheme(): ThemeName {
-  return document.documentElement.dataset.theme === "grafana-dark"
-    ? "grafana-dark"
-    : "data-stack";
-}
-
-function syncButtons(
-  theme: ThemeName,
-  buttons: NodeListOf<HTMLButtonElement>,
-): void {
-  for (const button of buttons) {
-    button.setAttribute(
-      "aria-pressed",
-      String(button.dataset.themeValue === theme),
-    );
-  }
-}
-
-export function applyTheme(
-  theme: ThemeName,
-  persist = false,
-  buttons = document.querySelectorAll<HTMLButtonElement>(
-    "button[data-theme-value]",
-  ),
-): void {
-  document.documentElement.dataset.theme = theme;
-  if (persist) {
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Storage may be blocked in restricted browsing contexts.
-    }
-  }
-  syncButtons(theme, buttons);
-  dispatchEvent(new CustomEvent("dwiky:theme-change", { detail: { theme } }));
-}
+const DEFAULT_THEME = "data-stack";
+const DARK_THEME = "grafana-dark";
+const THEME_STORAGE_KEY = "dwiky-theme";
+const root = document.documentElement;
+const isTheme = (value: string | null | undefined) =>
+  value === DEFAULT_THEME || value === DARK_THEME;
 
 export function initThemeToggle(): void {
-  const buttons = document.querySelectorAll<HTMLButtonElement>(
-    "button[data-theme-value]",
-  );
-  syncButtons(getActiveTheme(), buttons);
-
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      const next = button.dataset.themeValue;
-      if (isTheme(next)) applyTheme(next, true, buttons);
-    });
-  }
-
-  matchMedia("(prefers-color-scheme:dark)").addEventListener("change", (e) => {
-    if (readStoredTheme() === null) {
-      applyTheme(e.matches ? "grafana-dark" : "data-stack", false, buttons);
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-value]");
+  const apply = (theme: string, persist?: boolean): void => {
+    root.dataset.theme = theme;
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {}
     }
-  });
+    for (const button of buttons) {
+      button.ariaPressed = String(button.dataset.themeValue === theme);
+    }
+  };
+
+  apply(root.dataset.theme === DARK_THEME ? DARK_THEME : DEFAULT_THEME);
+  for (const button of buttons) {
+    button.onclick = () => {
+      const next = button.dataset.themeValue;
+      if (isTheme(next)) apply(next, true);
+    };
+  }
+  matchMedia("(prefers-color-scheme:dark)").onchange = (event) => {
+    try {
+      if (!isTheme(localStorage.getItem(THEME_STORAGE_KEY))) {
+        apply(event.matches ? DARK_THEME : DEFAULT_THEME);
+      }
+    } catch {}
+  };
 }
