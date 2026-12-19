@@ -6,7 +6,7 @@
 > **Viewports & Themes Tested:** Desktop (`1440×900`), Mobile (`390×844`) · Light (`data-stack`), Dark (`grafana-dark`)
 > **Routes Covered:** `/`, `/work/multi-cloud-cdc-migration`, `/work/clickhouse-vs-bigquery-evaluation`, `/work/platform-finops-compute-scheduling`, `/work/multi-country-league-ranking`, `/about`, `/404`
 > **Antislop Audit Mode:** `after` (UI, copywriting, human/a11y, and code comments)
-> **Status:** All 14 findings (`QA-01` through `QA-14`) remediated and re-verified on 2026-12-19 (pending independent review and client commit approval).
+> **Status:** `QA-01` through `QA-15` fixed and verified on 2026-12-19 (0 P0 / 0 P1 / 0 P2 open defects; pending commit approval for `QA-15`).
 
 ---
 
@@ -234,3 +234,75 @@ All 14 findings were resolved while preserving `0 KB` JS frameworks, `2,295 B` i
 | QA-12 | P2 | FIXED | Deepened Light `--layer-3` from `#b45309` to `#9a4607` in `src/styles/tokens.css` and `docs/DESIGN.md`. | Contrast: **`5.89:1`** on `--bg-alt`, **`6.46:1`** on `--bg-surface`, **`6.17:1`** on `--bg-canvas` (Dark `--layer-3` unchanged at `9.54:1` on `--bg-alt`). |
 | QA-13 | P2 | FIXED | Replaced full `@fontsource` CSS imports with 3 explicit Latin `.woff2` `@font-face` declarations in `src/styles/global.css`. | `dist/_astro/` reduced from **52** font files to **3** Latin `.woff2` files (`56.9 KB` total); total `dist/` reduced from `983,009 B` (64 files) to **`837,121 B`** (16 files, including `og-image.png`). |
 | QA-14 | P2 | FIXED | Wrapped the disclosure chevron inside a `border-interactive` pill button in `TimelineAccordionCard.astro` so touch devices see a clear interactive boundary at rest. | `border-interactive` (`#64748b`) meets WCAG 1.4.11 (`>= 3.35:1`) in both Light and Dark themes. |
+
+---
+
+## 7. Independent QA Re-Verification Sign-Off (Commit `a71c8e1`, 2026-12-19)
+
+An independent re-verification pass was executed against commit `a71c8e1` (`npm run verify`, Python/Swift asset & contrast checks, 6 Lighthouse Desktop/Mobile runs, and live browser walkthrough across all 7 HTML routes + `/og-image.png` + `/resume.pdf` at `1440×900` and `390×844` in both themes).
+
+### A. Verdict on All 14 Findings
+- **QA-01 through QA-14:** **14 / 14 VERIFIED FIXED** (0 open defects, 0 regressions).
+- **Exact measured `dist/` total:** **`838,275 B`** across **16 files** (down from `983,009 B` / 64 files; **3** Latin `.woff2` fonts = `56,900 B`; **`0 B`** external JS; **`0 B`** external CSS; inline JS **`2,295 B`** on `/` and **`706 B`** on all other routes; inline CSS `32,816 B` per page).
+- **Code font-weight check:** `0` instances of `font-mono` paired with `font-semibold`/`font-bold` (all mono text uses loaded weights `400` or `500`).
+- **PNG & PDF verification:** `public/og-image.png` verified valid PNG signature (`1200×630`, `66,254 B`, HTTP `200`, crisp contrast/layout). `public/resume.pdf` verified **2 balanced pages** (`3,639` / `3,163` chars, `256,034 B`, HTTP `200`, zero privacy/internal leaks, `~40-80 TB`, `~250-450 TB`, and `1,153` models intact).
+- **WCAG 2.2 AA re-check:** Light `--layer-3` (`#9a4607`) verified at **`5.89:1`** on `--bg-alt`, **`6.17:1`** on `--bg-canvas`, and **`6.46:1`** on `--bg-surface` & `--accent-on-primary`. New `<summary>` surface (`bg-alt/50`) verified at **`9.90:1`** Light and **`11.37:1`** Dark; chevron `border-interactive` verified at **`4.76:1`** Light / **`3.74:1`** Dark (`>= 3.0:1`).
+- **Live browser regression check:** `0` console errors, `0` HTTP `>= 400` failures, `0px` horizontal overflow across all 7 routes on both viewports, all 3 `<link rel="preload">` font URLs returned HTTP `200`, all mobile tap targets `>= 44×44px` on a single footer row (`93.59px` card / `134.39px` outer footer), `0px` `profile_spec.yaml` height jump on both Desktop and Mobile, `0` headings inside `<details>`/`<summary>`, and `Light`/`Dark` + Tool Inspector + accordions + case study links verified end-to-end.
+
+### B. Lighthouse Before vs. After Re-Check
+
+| Route & Profile | Scores (Before → After) | FCP | LCP | TBT | CLS | Speed Index | Insights Status |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `/` (Mobile) | `100/100/100/100` → **`100/100/100/100`** | 0.8s → 0.8s | 0.8s → 0.8s | 0ms → 50ms | 0 → **0** | 1.1s → **0.8s** | Render-blocking & dep-tree **resolved** (`max-potential-fid` 0.95 / 110ms) |
+| `/` (Desktop) | `100/100/100/100` → **`100/100/100/100`** | 0.2s → 0.2s | 0.2s → 0.2s | 0ms → 0ms | 0.002 → **0** | 0.2s → 0.2s | **All scored audits = 1.00** |
+| `/work/multi-cloud-cdc-migration` (Mobile) | `100/100/100/100` → **`100/100/100/100`** | 0.8s → **0.6s** | 0.8s → **0.6s** | 0ms → 0ms | 0 → **0** | 0.8s → **0.6s** | **All scored audits = 1.00** |
+| `/work/multi-cloud-cdc-migration` (Desktop) | `100/100/100/100` → **`100/100/100/100`** | 0.2s → 0.2s | 0.2s → 0.2s | 0ms → 0ms | 0 → **0** | 0.2s → 0.2s | **All scored audits = 1.00** |
+| `/about` (Mobile) | `100/100/100/100` → **`100/100/100/100`** | 0.8s → **0.6s** | 0.8s → **0.6s** | 0ms → 0ms | 0 → **0** | 0.8s → **0.6s** | **All scored audits = 1.00** |
+| `/about` (Desktop) | `100/100/100/100` → **`100/100/100/100`** | 0.2s → 0.2s | 0.2s → 0.2s | 0ms → 0ms | 0 → **0** | 0.2s → 0.2s | **All scored audits = 1.00** |
+
+### C. Final Release Recommendation
+
+### Role Reasoning (Independent QA Engineer — Sign-Off)
+- **Mental Model Applied:** Independent Verification Gate (zero self-grading, full regression sweep after remediation) & Defect Zero-Blocker Exit Criteria.
+- **Options & Trade-Offs:**
+  - **Option A (Recommended — GO for Phase 6):** Approve Phase 5 exit and proceed to Phase 6 (Vercel deployment, security headers, custom domain, and live smoke checks). All 14 findings are closed with measured proof, zero P0/P1 defects remain, and Lighthouse/WCAG/confidentiality gates pass cleanly.
+  - **Option B (Rejected — Hold Launch):** Delay launch waiting for a headshot photo on `/about`. Downside: unnecessary delay when the clean `DE` monogram is intentional, `antislop`-compliant, and `photoSrc?: string` remains wired for a fast swap later.
+- **Grounded Citation:** `antislop` R-03, R-15, R-23, R-25, R-35, R-38, R-39, R-40; WCAG 2.2 AA (1.4.3, 1.4.11, 2.4.3, 2.5.8); *Don't Make Me Think* Ch. 2 & Ch. 6; *Inclusive Components* Ch. 7 & Ch. 8; *Laws of UX* Ch. 2; `docs/PRD.md` §1, §2, §7–§8.
+- **Client Decision Needed:** Ready for **Phase 6 (Release & Vercel Deployment)** whenever you are. *(Minor note: `docs/QA-REPORT.md` Section 6 originally cited `837,121 B` for total `dist/`; Section 7 records the exact re-measured `838,275 B` from the clean rebuild.)*
+
+---
+
+## 8. Additional Client-Reported Finding (Verified 2026-12-19)
+
+### P2 Polish
+
+#### QA-15: Case study flow diagram arrows hug the left node and appear undersized on wide screens
+- **Where:**
+  - `src/components/home/CaseStudyCard.astro:24-56` (Home Selected Work 4-node flow strip)
+  - `src/pages/work/[slug].astro:78-110` (Case Study detail 5-node architecture flow diagram)
+- **Verified Root Cause & Evidence:** Confirmed in both uploaded wide-screen screenshots and source markup:
+  - **Left-biased arrow placement:** Both components render `<span aria-hidden="true">&rarr;</span>` *inside* the preceding `<li>` with `gap-1` (`4px`) / `lg:gap-[6px]` (`6px`), while the parent `<ol>` applies `lg:justify-between`. On wide screens (`>= 1024px`), Flexbox distributes all extra horizontal space strictly *between* `<li>` elements, pushing all empty space to the right of each arrow so every arrow sits `6px` from the left pill with a wide gap before the next pill.
+  - **Undersized desktop connectors:** Plain-text arrows (`text-[12px]` in `CaseStudyCard.astro:49`; `text-[13px]` in `work/[slug].astro:103`) appear visually dwarfed beside the bordered stage pills and wide desktop spacing.
+- **Standard Violated:** Gestalt Law of Proximity (*Laws of UX* / *Don't Make Me Think* Ch. 3 visual hierarchy) — connectors need balanced spacing on both sides so they read as links *between* nodes rather than suffixes glued to the left node; visual proportion (*Refactoring UI* / `docs/DESIGN.md` §1).
+- **Recommended Fix (for Engineer):**
+  - Separate connector spacing from the left node while keeping valid `<ol>` semantics: either give each non-last `<li>` `lg:flex-1` with a centered flex wrapper (`flex-1 justify-center`) around the arrow, **or** render each arrow as its own `<li aria-hidden="true">` flex sibling between node `<li>`s under `lg:justify-between` so left and right gaps are strictly equal.
+  - Scale up arrow weight on wide screens (`lg:`) with a crisp proportional inline SVG arrow (e.g., `16×16` or `18×12`, `stroke-width="1.5"`) or larger glyph (`lg:text-[16px]`) while keeping the wrapped mobile layout compact.
+
+### Role Reasoning (Independent QA Engineer — QA-15)
+- **Mental Model Applied:** Gestalt Law of Proximity & visual hierarchy balancing (*Don't Make Me Think* Ch. 3; *Refactoring UI*).
+- **Options & Trade-Offs:**
+  - **Option A (Recommended):** Center each arrow between adjacent pills and bump desktop connector size slightly (inline SVG or larger `lg:` glyph) before Phase 6 release. Low-risk CSS/HTML change with `0 B` JS impact that fixes a noticeable visual polish defect on flagship case study visuals.
+  - **Option B (Rejected):** Defer past launch. Downside: both the Home Selected Work cards and every Case Study architecture hero diagram visibly misalign on desktop screens (`1440px`), weakening visual craft on the site's primary proof sections.
+- **Grounded Citation:** *Don't Make Me Think* Ch. 3 (visual hierarchy); *Laws of UX* (Gestalt proximity); `docs/DESIGN.md` §1 (clean, intentional flow strips).
+- **Client Decision Needed:** Hand `QA-15` to the engineer to fix, or waive it if you want to proceed directly to Phase 6. *(No source files were edited by QA.)*
+
+### Remediation & Re-Verification (`QA-15`, 2026-12-19)
+- **Status:** **FIXED** (0 B JS impact; `0` external JS, `2,295 B` inline JS on `/`, `706 B` on `/work/*`).
+- **Changes Applied:**
+  - `src/components/home/CaseStudyCard.astro`: Replaced `&rarr;` text glyph inside `<li>` with a centered flex wrapper (`xl:flex-1 xl:px-0.5`, parent `xl:gap-x-0`, non-last `<li>` `xl:flex-auto xl:gap-0`, pill `shrink-0`) and a crisp inline SVG arrow (`14×10` below `1280px`, `16×12` at `>= 1280px`, `aria-hidden="true"`).
+  - `src/pages/work/[slug].astro`: Applied the same centered flex wrapper (`lg:flex-1 lg:px-1`, parent `lg:gap-x-0`, non-last `<li>` `lg:flex-auto lg:gap-0`, pill `shrink-0`) and inline SVG arrow (`14×10` below `1024px`, `18×12` at `>= 1024px`, `aria-hidden="true"`).
+- **Live Geometry Verification (`http://127.0.0.1:4321`, 0 console errors, 0 overflow):**
+  - Home `/` (`1440×900` Light/Dark & `1280×800` Light): All 4 cards render on **1 row** (`Δtop = 0.00px`, `ol = 498×44.80px`), `16×12` SVG arrows, all 12 arrows centered within **`|L - R| <= 0.01px`** (Card 1: `14.41px`, Card 2: `3.25px`, Card 3: `11.93px`, Card 4: `8.21px`).
+  - Home `/` (`1024×768` Light): Clean wrapped `3+1` layout with compact `14×10` SVGs and `4.00px` row-1 spacing (no stretched or row-start dangling arrows).
+  - All 4 `/work/[slug]` routes (`1440×900` & `1024×768` Light): All 5 pills render on **1 row** (`Δtop = 0.00px`, `ol = 838×57.80px`), `18×12` SVG arrows, all 16 arrows centered within **`|L - R| <= 0.01px`** (`4.60px` to `14.84px`).
+  - Mobile (`390×844` Light): `0` overflow across all routes; compact `14×10` SVG arrows.

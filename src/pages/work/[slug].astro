@@ -77,36 +77,55 @@ const eyebrowLabel = `${study.caseNumber.replace("CASE", "CASE STUDY")} | ${stud
       <div class="rounded-card border border-hairline bg-surface p-3 sm:p-5">
         <ol
           aria-label="Detailed architecture flow"
-          class="flex flex-wrap items-center gap-x-[6px] gap-y-2 rounded-control border border-hairline bg-alt p-[10px] lg:justify-between lg:p-3"
+          class="flex flex-wrap items-center gap-x-[6px] gap-y-2 rounded-control border border-hairline bg-alt p-[10px] lg:gap-x-0 lg:p-3"
         >
-          {study.detailFlowNodes.map((node, idx) => (
-            <li
-              class:list={[
-                `stage-l${node.layer}`,
-                "inline-flex items-center gap-[6px]",
-              ]}
-            >
-              <span
-                class="inline-flex items-center gap-[6px] whitespace-nowrap rounded-control border-[1.5px] bg-surface px-2 py-[6px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-primary"
-                style="border-color: var(--stage-color)"
+          {study.detailFlowNodes.map((node, idx) => {
+            const isLast = idx === study.detailFlowNodes.length - 1;
+            return (
+              <li
+                class:list={[
+                  `stage-l${node.layer}`,
+                  "inline-flex items-center",
+                  isLast ? "shrink-0" : "gap-[6px] lg:flex-auto lg:gap-0",
+                ]}
               >
                 <span
-                  class="size-[7px] shrink-0 rounded-full"
-                  style="background-color: var(--stage-color)"
-                  aria-hidden="true"
-                />
-                <span>{node.step} {node.label}</span>
-              </span>
-              {idx < study.detailFlowNodes.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  class="font-mono text-[13px] font-medium leading-[1.4] text-ink-muted"
+                  class="inline-flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-control border-[1.5px] bg-surface px-2 py-[6px] font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-primary"
+                  style="border-color: var(--stage-color)"
                 >
-                  &rarr;
+                  <span
+                    class="size-[7px] shrink-0 rounded-full"
+                    style="background-color: var(--stage-color)"
+                    aria-hidden="true"
+                  />
+                  <span>{node.step} {node.label}</span>
                 </span>
-              )}
-            </li>
-          ))}
+                {!isLast && (
+                  <span
+                    aria-hidden="true"
+                    class="inline-flex items-center justify-center text-ink-muted lg:flex-1 lg:px-1"
+                  >
+                    <svg
+                      width="18"
+                      height="12"
+                      viewBox="0 0 18 12"
+                      fill="none"
+                      aria-hidden="true"
+                      class="h-[10px] w-[14px] shrink-0 lg:h-[12px] lg:w-[18px]"
+                    >
+                      <path
+                        d="M1 6H16M12 2L16 6L12 10"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

@@ -23,36 +23,55 @@ const { study } = Astro.props;
 
   <ol
     aria-label="Architecture flow"
-    class="flex flex-wrap items-center gap-x-1 gap-y-2 rounded-control border border-hairline bg-alt px-2 py-2 lg:justify-between lg:gap-x-[6px]"
+    class="flex flex-wrap items-center gap-x-1 gap-y-2 rounded-control border border-hairline bg-alt px-2 py-2 xl:gap-x-0"
   >
-    {study.flowNodes.map((node, idx) => (
-      <li
-        class:list={[
-          `stage-l${node.layer}`,
-          "inline-flex items-center gap-1 lg:gap-[6px]",
-        ]}
-      >
-        <span
-          class="inline-flex items-center gap-[5px] whitespace-nowrap rounded-chip border bg-surface px-[5px] py-1 font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-primary lg:px-[6px]"
-          style="border-color: var(--stage-color)"
+    {study.flowNodes.map((node, idx) => {
+      const isLast = idx === study.flowNodes.length - 1;
+      return (
+        <li
+          class:list={[
+            `stage-l${node.layer}`,
+            "inline-flex items-center",
+            isLast ? "shrink-0" : "gap-1 xl:flex-auto xl:gap-0",
+          ]}
         >
           <span
-            class="size-[6px] shrink-0 rounded-full"
-            style="background-color: var(--stage-color)"
-            aria-hidden="true"
-          />
-          <span>{node.step} {node.label}</span>
-        </span>
-        {idx < study.flowNodes.length - 1 && (
-          <span
-            aria-hidden="true"
-            class="font-mono text-[12px] leading-[1.4] text-ink-muted"
+            class="inline-flex shrink-0 items-center gap-[5px] whitespace-nowrap rounded-chip border bg-surface px-[5px] py-1 font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-primary lg:px-[6px]"
+            style="border-color: var(--stage-color)"
           >
-            &rarr;
+            <span
+              class="size-[6px] shrink-0 rounded-full"
+              style="background-color: var(--stage-color)"
+              aria-hidden="true"
+            />
+            <span>{node.step} {node.label}</span>
           </span>
-        )}
-      </li>
-    ))}
+          {!isLast && (
+            <span
+              aria-hidden="true"
+              class="inline-flex items-center justify-center text-ink-muted xl:flex-1 xl:px-0.5"
+            >
+              <svg
+                width="16"
+                height="12"
+                viewBox="0 0 16 12"
+                fill="none"
+                aria-hidden="true"
+                class="h-[10px] w-[14px] shrink-0 xl:h-[12px] xl:w-[16px]"
+              >
+                <path
+                  d="M1 6H14M10 2L14 6L10 10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          )}
+        </li>
+      );
+    })}
   </ol>
 
   <ul aria-label="Verified outcomes" class="flex flex-wrap gap-[6px]">
