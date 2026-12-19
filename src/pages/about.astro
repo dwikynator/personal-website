@@ -1,0 +1,96 @@
+---
+import AboutProfileCard from "../components/about/AboutProfileCard.astro";
+import SectionHeader from "../components/layout/SectionHeader.astro";
+import TimelineAccordionCard from "../components/shared/TimelineAccordionCard.astro";
+import { ABOUT_STORY, EDUCATION_ENTRIES } from "../domain/education";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="About | Dwiky Erlangga"
+  description="Background, Backend to Data Platforms career transition, Education, and downloadable Resume PDF for Dwiky Erlangga."
+  maxWidth="about"
+>
+  <div class="flex flex-col gap-7 sm:gap-11">
+    <section
+      aria-labelledby="about-heading"
+      class="flex flex-col gap-3 sm:gap-4"
+    >
+      <SectionHeader
+        as="h1"
+        eyebrow="WHO I AM"
+        title="About"
+        titleId="about-heading"
+        subtitle="Background, career transition from backend to data platforms, and downloadable resume PDF."
+      />
+      <AboutProfileCard
+        bio={ABOUT_STORY.bio}
+        location={ABOUT_STORY.location}
+      />
+    </section>
+
+    <section
+      aria-labelledby="path-heading"
+      class="flex flex-col gap-3 sm:gap-[14px]"
+    >
+      <header class="flex flex-col gap-1 sm:gap-[5px]">
+        <p class="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.14em] text-accent">
+          MY PATH
+        </p>
+        <h2
+          id="path-heading"
+          class="font-sans text-[20px] font-semibold leading-[1.3] tracking-[-0.015em] text-ink-primary sm:text-[22px]"
+        >
+          Backend <span aria-hidden="true">&rarr;</span><span class="sr-only">to</span> Data Platforms
+        </h2>
+        <p class="font-sans text-[14px] leading-[1.5] text-ink-muted">
+          Why spending 5 years in high-scale Go microservices shaped how I build data infrastructure.
+        </p>
+      </header>
+
+      <div class="flex flex-col gap-[14px] rounded-card border border-hairline bg-surface p-[18px] sm:p-7">
+        {ABOUT_STORY.paragraphs.map((paragraph) => (
+          <p class="font-sans text-[15px] leading-[1.65] text-ink-secondary sm:text-[16px]">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="education-heading"
+      class="flex flex-col gap-[14px] sm:gap-4"
+    >
+      <header class="flex flex-col gap-1 sm:gap-[5px]">
+        <p class="font-mono text-[12px] uppercase leading-[1.4] tracking-[0.14em] text-accent">
+          BACKGROUND &amp; TRAINING
+        </p>
+        <h2
+          id="education-heading"
+          class="font-sans text-[20px] font-semibold leading-[1.3] tracking-[-0.015em] text-ink-primary sm:text-[22px]"
+        >
+          Education
+        </h2>
+        <p class="font-sans text-[14px] leading-[1.5] text-ink-muted">
+          Formal computer systems engineering degree and intensive full-stack software training.
+        </p>
+      </header>
+
+      <ol class="flex flex-col">
+        {EDUCATION_ENTRIES.map((entry, idx) => (
+          <TimelineAccordionCard
+            category={entry.category}
+            title={entry.institution}
+            subtitle={entry.program}
+            dates={entry.dates}
+            location={entry.location}
+            summary={entry.summary}
+            highlights={entry.highlights}
+            defaultOpen={entry.defaultOpen}
+            isLast={idx === EDUCATION_ENTRIES.length - 1}
+          />
+        ))}
+      </ol>
+    </section>
+  </div>
+</BaseLayout>

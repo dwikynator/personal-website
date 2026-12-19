@@ -3,7 +3,12 @@ import SectionHeader from "../components/layout/SectionHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Page Not Found | Dwiky Erlangga" maxWidth="narrow">
+<BaseLayout
+  title="Page Not Found | Dwiky Erlangga"
+  description="This route does not exist on dwiky.dev."
+  maxWidth="narrow"
+  noIndex={true}
+>
   <section class="rounded-card border border-hairline bg-surface p-6 sm:p-8">
     <SectionHeader
       as="h1"

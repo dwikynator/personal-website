@@ -1,0 +1,106 @@
+---
+import { CONTACT_CHANNELS } from "../../domain/profile";
+
+interface Props {
+  bio: string;
+  location: string;
+  photoSrc?: string;
+}
+
+const { bio, location, photoSrc } = Astro.props;
+---
+
+<div class="flex flex-col gap-3 rounded-card border border-hairline bg-surface p-[18px] sm:gap-5 sm:p-7">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-7">
+    <div class="flex size-[120px] shrink-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-card border border-interactive bg-alt px-2 text-center sm:size-[168px] sm:gap-[6px]">
+      {photoSrc ? (
+        <img
+          src={photoSrc}
+          alt="Dwiky Erlangga"
+          width="168"
+          height="168"
+          class="size-full object-cover"
+        />
+      ) : (
+        <>
+          <span
+            aria-hidden="true"
+            class="font-sans text-[22px] font-bold leading-[1.15] tracking-[-0.025em] text-accent sm:text-[30px]"
+          >
+            DE
+          </span>
+          <span class="font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted">
+            [CLIENT PHOTO]
+          </span>
+          <span class="hidden font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted sm:inline">
+            168x168 slot
+          </span>
+        </>
+      )}
+    </div>
+
+    <div class="flex min-w-0 flex-1 flex-col gap-2 sm:gap-3">
+      <div class="flex flex-col gap-1">
+        <h2 class="font-sans text-[26px] font-bold leading-[1.2] tracking-[-0.02em] text-ink-primary sm:text-[32px]">
+          Dwiky Erlangga
+        </h2>
+        <p class="font-sans text-[14px] font-medium leading-[1.5] text-accent sm:text-[18px] sm:font-normal sm:leading-[1.6]">
+          Senior Software Engineer (Backend &amp; Data Engineering)
+        </p>
+      </div>
+
+      <p class="font-sans text-[15px] leading-[1.65] text-ink-secondary sm:text-[16px]">
+        {bio}
+      </p>
+
+      <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+        <a
+          href="/resume.pdf"
+          download="Dwiky-Erlangga-Resume.pdf"
+          class="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-control bg-accent px-5 py-3 font-sans text-[14px] font-medium leading-[1.5] text-on-accent transition-opacity hover:opacity-90 active:opacity-80 sm:w-auto"
+        >
+          <span>Download Resume PDF</span>
+          <span aria-hidden="true">&darr;</span>
+        </a>
+        <a
+          href="/#experience"
+          class="inline-flex min-h-[44px] w-full items-center justify-center gap-1 rounded-control border border-interactive bg-alt px-4 py-3 font-sans text-[14px] font-medium leading-[1.5] text-ink-primary transition-colors hover:bg-surface sm:w-auto"
+        >
+          <span>View Experience on Home</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-control border border-hairline bg-alt px-[14px] py-[10px]">
+    <ul
+      aria-label="Location and contact links"
+      class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] leading-[1.4] tracking-[0.02em] text-ink-muted sm:gap-x-2"
+    >
+      <li>{location}</li>
+      {CONTACT_CHANNELS.map((channel) => {
+        const displayText =
+          channel.id === "email"
+            ? channel.display
+            : channel.href.replace(/^https?:\/\//, "");
+        return (
+          <li class="inline-flex items-center gap-2">
+            <span aria-hidden="true" class="hidden text-hairline sm:inline">|</span>
+            <a
+              href={channel.href}
+              target={channel.external ? "_blank" : undefined}
+              rel={channel.external ? "noopener noreferrer" : undefined}
+              class="inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-accent hover:underline sm:min-h-0"
+            >
+              <span>{displayText}</span>
+              {channel.external && (
+                <span class="sr-only"> (opens in a new tab)</span>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</div>

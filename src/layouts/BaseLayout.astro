@@ -7,13 +7,22 @@ interface Props {
   title: string;
   description?: string;
   maxWidth?: "wide" | "article" | "about" | "narrow";
+  ogType?: "website" | "article";
+  noIndex?: boolean;
 }
 
 const {
   title,
   description = "Senior Data & Backend Engineer building reliable distributed systems and data platforms at scale.",
   maxWidth = "wide",
+  ogType = "website",
+  noIndex = false,
 } = Astro.props;
+
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? "https://dwiky.dev",
+).toString();
 
 const containerWidths: Record<NonNullable<Props["maxWidth"]>, string> = {
   wide: "max-w-[1152px] sm:max-w-[1168px] lg:max-w-[1184px]",
@@ -30,7 +39,19 @@ const containerWidths: Record<NonNullable<Props["maxWidth"]>, string> = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
+    <meta name="author" content="Dwiky Erlangga" />
+    {noIndex && <meta name="robots" content="noindex" />}
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {!noIndex && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="dwiky.dev" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noIndex && <meta property="og:url" content={canonicalUrl} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <title>{title}</title>
     <script is:inline>try{const s=localStorage.getItem("dwiky-theme");document.documentElement.dataset.theme=s=="data-stack"||s=="grafana-dark"?s:matchMedia("(prefers-color-scheme:dark)").matches?"grafana-dark":"data-stack"}catch{}</script>
   </head>

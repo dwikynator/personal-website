@@ -126,14 +126,16 @@ const compactLocation = location.split(",")[0];
         {summary}
       </p>
 
-      <ul class="flex flex-col gap-[6px]">
-        {highlights.map((item) => (
-          <li class="flex items-start gap-2 font-sans text-[14px] leading-[1.5] text-ink-secondary">
-            <span aria-hidden="true" class="shrink-0 text-ink-muted">&#x25b8;</span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      {highlights.length > 0 && (
+        <ul class="flex flex-col gap-[6px]">
+          {highlights.map((item) => (
+            <li class="flex items-start gap-2 font-sans text-[14px] leading-[1.5] text-ink-secondary">
+              <span aria-hidden="true" class="shrink-0 text-ink-muted">&#x25b8;</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {tags && tags.length > 0 && (
         <ul
